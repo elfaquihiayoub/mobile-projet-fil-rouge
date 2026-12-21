@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library Management System — Maquette Sprint 0</title>
+<style>
+:root{--primary:#2563eb;--primary-dark:#1d4ed8;--bg:#f6f8fb;--surface:#fff;--text:#172033;--muted:#6b7280;--border:#e5e7eb;--success:#16a34a;--warning:#d97706;--danger:#dc2626;--radius:8px;--shadow:0 10px 24px rgba(23,32,51,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:#111827;color:#e5e7eb;padding:24px 18px;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;color:#fff}
+.mark{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:var(--primary)}
+nav{display:grid;gap:8px}nav button{all:unset;padding:12px 14px;border-radius:var(--radius);color:#cbd5e1;cursor:pointer;font-weight:700}
+nav button.active,nav button:hover{background:#1f2937;color:#fff}
+.side-bottom{margin-top:auto;color:#cbd5e1;font-size:14px}
+main{min-width:0}.topbar{height:76px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.topbar h1{font-size:26px;margin:0}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#dbeafe;color:var(--primary-dark);font-weight:800}
+.content{padding:30px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.stat span{color:var(--muted);font-weight:700}.stat strong{display:block;font-size:42px;margin:12px 0 6px}.stat p{margin:0;color:var(--muted)}
+.stat.warn{border-color:#fed7aa}.toolbar{display:flex;gap:12px;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}
+input{height:44px;border:1px solid var(--border);border-radius:var(--radius);padding:0 12px;font:inherit;min-width:260px}
+.btn{border:1px solid var(--primary);background:var(--primary);color:#fff;border-radius:var(--radius);padding:10px 16px;font-weight:700;cursor:pointer}
+.wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:720px}th,td{padding:15px 16px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-size:13px;text-transform:uppercase;background:#f9fafb}
+.badge{display:inline-flex;border-radius:999px;padding:5px 10px;font-weight:700;font-size:12px;background:#e0f2fe;color:#0369a1}
+.badge.ok{background:#dcfce7;color:#166534}.badge.late{background:#fee2e2;color:#991b1b}.badge.mid{background:#fef3c7;color:#92400e}
+section.page{display:none}section.page.active{display:block}.note{color:var(--muted);font-size:14px;margin-top:16px}
+@media(max-width:960px){.app{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap;align-items:center}nav{display:flex;flex-wrap:wrap}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="mark">B</span><span>Bibliothèque</span></div>
+  <nav id="nav">
+    <button data-page="dashboard" class="active">Tableau de bord</button>
+    <button data-page="adherents">Adhérents</button>
+    <button data-page="rayons">Rayons</button>
+    <button data-page="livres">Livres</button>
+    <button data-page="emprunts">Emprunts</button>
+    <button data-page="retours">Retours</button>
+  </nav>
+  <div class="side-bottom"><strong style="color:#fff">Administrateur</strong><br>Maquette Sprint 0 — données de démonstration</div>
+</aside>
+<main>
+  <div class="topbar"><h1 id="title">Tableau de bord</h1><div class="avatar">A</div></div>
+  <div class="content">
+
+  <section class="page active" id="dashboard">
+    <div class="stats">
+      <article class="card stat"><span>Adhérents</span><strong>2</strong><p>Total des adhérents</p></article>
+      <article class="card stat"><span>Livres</span><strong>3</strong><p>Total des livres</p></article>
+      <article class="card stat"><span>Emprunts</span><strong>2</strong><p>Emprunts en cours</p></article>
+      <article class="card stat warn"><span>Retards</span><strong>1</strong><p>Emprunts en retard</p></article>
+    </div>
+    <div class="card"><h2>Bienvenue</h2><p>Vue d'ensemble de la bibliothèque : catalogue par rayons, adhérents, emprunts et retours. Cliquez sur une section à gauche pour explorer la maquette.</p></div>
+  </section>
+
+  <section class="page" id="adherents">
+    <div class="toolbar"><input placeholder="Rechercher un adhérent…" oninput="filter(this,'t-adherents')"><button class="btn">+ Ajouter un adhérent</button></div>
+    <div class="wrap"><table id="t-adherents"><tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Téléphone</th></tr>
+    <tr><td>Martin</td><td>Claire</td><td>claire.martin@example.com</td><td>0600000001</td></tr>
+    <tr><td>Bernard</td><td>Youssef</td><td>youssef.bernard@example.com</td><td>0600000002</td></tr></table></div>
+  </section>
+
+  <section class="page" id="rayons">
+    <div class="toolbar"><input placeholder="Rechercher un rayon…" oninput="filter(this,'t-rayons')"><button class="btn">+ Ajouter un rayon</button></div>
+    <div class="wrap"><table id="t-rayons"><tr><th>Rayon</th><th>Emplacement</th><th>Livres</th></tr>
+    <tr><td>Littérature</td><td>Aile A</td><td>1</td></tr><tr><td>Sciences</td><td>Aile B</td><td>1</td></tr><tr><td>Histoire</td><td>Aile C</td><td>1</td></tr></table></div>
+  </section>
+
+  <section class="page" id="livres">
+    <div class="toolbar"><input placeholder="Rechercher un livre, un auteur…" oninput="filter(this,'t-livres')"><button class="btn">+ Ajouter un livre</button></div>
+    <div class="wrap"><table id="t-livres"><tr><th>Titre</th><th>Auteur</th><th>ISBN</th><th>État</th><th>Rayon</th><th>Statut</th></tr>
+    <tr><td>Le Petit Prince</td><td>Antoine de Saint-Exupéry</td><td>9782070612758</td><td>Bon</td><td>Littérature</td><td><span class="badge mid">Emprunté</span></td></tr>
+    <tr><td>Une brève histoire du temps</td><td>Stephen Hawking</td><td>9782290059476</td><td>Bon</td><td>Sciences</td><td><span class="badge ok">Disponible</span></td></tr>
+    <tr><td>Sapiens</td><td>Yuval Noah Harari</td><td>9782226257017</td><td>Neuf</td><td>Histoire</td><td><span class="badge mid">Emprunté</span></td></tr></table></div>
+  </section>
+
+  <section class="page" id="emprunts">
+    <div class="toolbar"><input placeholder="Rechercher un emprunt…" oninput="filter(this,'t-emprunts')"><button class="btn">+ Nouvel emprunt</button></div>
+    <div class="wrap"><table id="t-emprunts"><tr><th>Adhérent</th><th>Livre</th><th>Date d'emprunt</th><th>Retour prévu</th><th>Statut</th></tr>
+    <tr><td>Claire Martin</td><td>Le Petit Prince</td><td>01/12/2026</td><td>15/12/2026</td><td><span class="badge late">En retard</span></td></tr>
+    <tr><td>Youssef Bernard</td><td>Sapiens</td><td>10/12/2026</td><td>24/12/2026</td><td><span class="badge">En cours</span></td></tr></table></div>
+  </section>
+
+  <section class="page" id="retours">
+    <div class="toolbar"><span></span><button class="btn">Enregistrer un retour</button></div>
+    <div class="wrap"><table><tr><th>Adhérent</th><th>Livre</th><th>Retour prévu</th><th>Action</th></tr>
+    <tr><td>Claire Martin</td><td>Le Petit Prince</td><td>15/12/2026</td><td><button class="btn" onclick="alert('Maquette : retour confirmé, date_retour_reelle serait remplie.')">Retourner</button></td></tr>
+    <tr><td>Youssef Bernard</td><td>Sapiens</td><td>24/12/2026</td><td><button class="btn" onclick="alert('Maquette : retour confirmé, date_retour_reelle serait remplie.')">Retourner</button></td></tr></table></div>
+  </section>
+
+  <p class="note">Maquette Sprint 0 — aucune donnée réelle. Données reprises du jeu de test de <code>src/database/library.sql</code>, dates d'emprunt fictives pour illustrer les statuts.</p>
+  </div>
+</main>
+</div>
+<script>
+const titles={dashboard:'Tableau de bord',adherents:'Adhérents',rayons:'Rayons',livres:'Livres',emprunts:'Emprunts',retours:'Retours'};
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('section.page').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');
+  document.getElementById('title').textContent=titles[b.dataset.page];
+}));
+function filter(input,id){const q=input.value.toLowerCase();
+  document.querySelectorAll('#'+id+' tr').forEach((r,i)=>{if(i===0)return;
+  r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});}
+</script>
+</body>
+</html>

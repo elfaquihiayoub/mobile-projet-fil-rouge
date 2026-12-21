@@ -1,0 +1,7 @@
+# Local
+.env
+*.log
+.DS_Store
+.vscode/
+# PHP / Composer (si ajoutés plus tard)
+vendor/
