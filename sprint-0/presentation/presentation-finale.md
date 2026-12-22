@@ -205,14 +205,14 @@ Aujourd'hui, le suivi d'une bibliothèque reste souvent **manuel et dispersé** 
 
 ---
 
+<!-- _class: wide-image -->
+
 ## Diagramme de cas d'utilisation
 
-- **Administrateur** · se connecter au dashboard
-- **Administrateur** · gérer les adhérents, les rayons et les livres
-- **Administrateur** · créer un emprunt et enregistrer un retour
-- **Administrateur** · consulter les retards et les statistiques
+![Diagramme de cas d'utilisation](images/diagramme-cas-utilisation.png)
 
-*Diagramme à joindre en image.*
+- **Administrateur** · se connecter, gérer adhérents, rayons et livres
+- **Administrateur** · créer un emprunt, enregistrer un retour, consulter les retards
 
 ---
 
@@ -258,14 +258,16 @@ Aujourd'hui, le suivi d'une bibliothèque reste souvent **manuel et dispersé** 
 
 ---
 
+<!-- _class: split-left -->
+
 ## Diagramme de classes
+
+![Diagramme de classes](images/diagramme-classes.png)
 
 - **ADHERENT** · identité, coordonnées, email unique
 - **RAYON** · classement physique du catalogue
 - **EXEMPLAIRE_LIVRE** · livre rattaché à un rayon, disponibilité
 - **EMPRUNT** · dates prévue et réelle, statut actif/retourné/en retard
-
-*Diagramme à joindre en image.*
 
 ---
 
