@@ -64,10 +64,32 @@ le même style Maktaba (mêmes tokens, tableaux, pilules, modales).
 - Responsive : sidebar en tiroir sur mobile, KPI empilés,
   tableaux défilants.
 
-## Captures pour la présentation
+## Captures de la maquette
 
-Captures à réaliser depuis cette maquette et à déposer dans
-`presentation/images/` (elles n'existent pas encore) :
-`maquette-connexion.png`, `maquette-dashboard.png`,
-`maquette-livres.png`, `maquette-emprunts.png`, puis les ajouter à
-la slide « Maquettes et interfaces » de la présentation finale.
+### Connexion
+
+![Maquette — Connexion](../../presentation/images/maquette-connexion.png)
+
+### Dashboard
+
+![Maquette — Dashboard](../../presentation/images/maquette-dashboard.png)
+
+### Adhérents
+
+![Maquette — Adhérents](../../presentation/images/maquette-adherents.png)
+
+### Rayons
+
+![Maquette — Rayons](../../presentation/images/maquette-rayons.png)
+
+### Livres
+
+![Maquette — Livres](../../presentation/images/maquette-livres.png)
+
+### Emprunts
+
+![Maquette — Emprunts](../../presentation/images/maquette-emprunts.png)
+
+### Retours
+
+![Maquette — Retours](../../presentation/images/maquette-retours.png)

@@ -299,13 +299,15 @@ Aujourd'hui, le suivi d'une bibliothèque reste souvent **manuel et dispersé** 
 
 ---
 
+<!-- _class: gallery three -->
+
 ## Maquettes et interfaces
 
-- Maquette HTML interactive du dashboard, fidèle à l'UI kit.
-- Sidebar : dashboard, adhérents, rayons, livres, emprunts, retours.
-- Cartes statistiques, tableaux avec badges de disponibilité et de retard.
+| ![Connexion](images/maquette-connexion.png) | ![Dashboard](images/maquette-dashboard.png) | ![Livres](images/maquette-livres.png) |
+|---|---|---|
+| Connexion | Dashboard | Livres |
 
-*Captures à ajouter après l'amélioration de la maquette.*
+- Maquette **Maktaba** interactive (Tailwind + Preline) : 7 écrans, règles métier visibles (7 jours, max 3, double emprunt bloqué).
 
 ---
 
