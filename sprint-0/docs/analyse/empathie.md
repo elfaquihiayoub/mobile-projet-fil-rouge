@@ -33,3 +33,16 @@ par titre, besoin réel d'un catalogue public.
 
 Le MVP répond à la douleur principale : centraliser et rendre visibles
 catalogue, emprunts et retards pour l'administrateur.
+
+## Approfondissement — parcours émotionnel au comptoir
+
+| Moment | Ce que fait l'admin | Ce qu'il ressent | Réponse du produit |
+|---|---|---|---|
+| Arrivée adhérent | Cherche l'adhérent | Pression si file d'attente | Recherche par nom (US-13) |
+| Choix du livre | Vérifie la disponibilité | Doute : déjà prêté ? | Disponibilité affichée, double emprunt bloqué (US-09) |
+| Emprunt | Enregistre, annonce la date | Peur d'oublier une règle | 7 jours et quota 3 automatiques |
+| Retour | Enregistre le retour | Soulagement si simple | Retour en un clic (US-10) |
+| Retard | Relance l'adhérent | Gêne, pas d'amende prévue | Liste des retards au dashboard (US-11) |
+
+Note honnête : carte construite à partir du prototype session 1 et
+du user-flow confirmé, pas d'entretiens réels avec une bibliothèque.

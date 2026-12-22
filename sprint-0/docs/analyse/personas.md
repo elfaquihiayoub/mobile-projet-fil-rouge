@@ -22,3 +22,26 @@ pouvoir le contacter en cas de retard.
 
 Administrateur : tous les sprints. Adhérent connecté (compte,
 réservations) : hors MVP, évolution possible après le Sprint 3.
+
+## Approfondissement — besoins par persona
+
+### Administrateur (persona principal)
+- **Objectif :** prêter et récupérer les livres sans erreur, en
+  quelques clics au comptoir.
+- **Frustrations :** ne pas savoir si un livre est disponible,
+  découvrir un retard trop tard, ressaisir les mêmes informations.
+- **Besoins :** disponibilité visible, règles automatiques
+  (7 jours, 3 livres max), liste des retards, recherche rapide.
+- **Scénario type :** un adhérent arrive avec 2 livres → vérification
+  du quota → emprunt enregistré → date de retour affichée.
+
+### Adhérent (persona secondaire, sans compte)
+- **Objectif :** emprunter le livre voulu et connaître sa date de retour.
+- **Frustrations :** livre annoncé disponible mais déjà prêté.
+- **Besoins :** information fiable au comptoir, pas d'amende surprise.
+- **Limite v1 :** pas de compte, pas de réservation (Won't Have).
+
+### Formateur / Product Owner (ES-SARAJ FOUAD)
+- **Objectif :** valider le cadrage, la méthode Scrum et la stack.
+- **Besoins :** backlog priorisé MoSCoW, critères d'acceptation,
+  présentation claire du Sprint 0.

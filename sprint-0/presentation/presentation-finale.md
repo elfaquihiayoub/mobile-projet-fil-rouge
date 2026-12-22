@@ -6,6 +6,9 @@ title: Library Management System — Admin Dashboard
 author: Ayoub Elfaquihi
 ---
 
+![OFPPT](https://raw.githubusercontent.com/elfaquihiayoub/blog-des-laureats/sprint0/presentations/assets/ofppt.png) ![Solicode](https://raw.githubusercontent.com/elfaquihiayoub/blog-des-laureats/sprint0/presentations/assets/solicode.png)
+
+
 # LIBRARY MANAGEMENT SYSTEM
 ## Admin Dashboard — Projet fil rouge
 ### Sprint 0 : cadrage et fondations

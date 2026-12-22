@@ -48,3 +48,17 @@ focus visible (`outline`) sur liens, boutons et champs.
 Mêmes tokens et composants que `style.css` ; la maquette sert de
 référence visuelle pour les vues Blade/Tailwind/Preline/Alpine de la
 version Laravel ; les tokens viennent du prototype session 1.
+
+## Approfondissement — composants Preline / Tailwind
+
+| Composant | Usage Library | Story |
+|---|---|---|
+| Sidebar + topbar | Navigation dashboard, adhérents, rayons, livres, emprunts, retours | US-04 |
+| Cartes statistiques | Adhérents, livres, emprunts actifs, retards | US-11 |
+| Tableaux + badges | Disponibilité, en retard, retourné | US-08, US-13 |
+| Formulaires + alertes | CRUD, erreurs métier (email doublon, quota atteint) | US-06, US-09 |
+| Fenêtre de confirmation Alpine.js | Suppression, retour d'un livre | US-10 |
+| Page login | Authentification administrateur | US-12 |
+
+Règles : une seule action principale par écran, messages d'erreur en
+français simple, contraste lisible, responsive téléphone et ordinateur.
