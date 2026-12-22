@@ -3,7 +3,7 @@
 Maquette améliorée en **Tailwind CSS + Preline UI** (CDN), dans la même
 identité visuelle que la présentation finale : navy / indigo / teal,
 sidebar sombre, cartes blanches arrondies. Choix validés par Ayoub le
-2026-12-22 (1A couleurs présentation, 2A sidebar sombre, 3A les 6 écrans).
+2026-12-22 (1A couleurs présentation, 2A sidebar sombre, 3A les 7 écrans).
 
 ## 1. Principes
 
@@ -30,7 +30,7 @@ recherche globale, alertes colorées seulement quand elles comptent
 
 | Composant | Usage Library | Story |
 |---|---|---|
-| Sidebar sombre + topbar | Navigation des 6 écrans, recherche globale, profil admin | US-04 |
+| Sidebar sombre + topbar | Navigation des 7 écrans, recherche globale, profil admin | US-04 |
 | Cartes statistiques | Adhérents, livres disponibles, emprunts actifs, retards | US-11 |
 | Tableaux + badges | Disponible / Emprunté / En cours / En retard / Actif | US-08, US-13 |
 | Recherche + filtre par écran | Filtrer adhérents, rayons, livres, emprunts, retours | US-08 |
@@ -38,12 +38,12 @@ recherche globale, alertes colorées seulement quand elles comptent
 | Modale de confirmation | Suppression, validation d'un retour | US-10 |
 | Toast de confirmation | Feedback après chaque action | US-10 |
 | État vide | « Aucun résultat » quand la recherche ne trouve rien | US-08 |
-| Page login | Authentification administrateur (hors maquette, 6 écrans) | US-12 |
+| Page login | Authentification administrateur (hors maquette, 7 écrans) | US-12 |
 
 ## 4. Écrans de la maquette
 
 `docs/conception/maquettes/index.html` — page unique, navigation JS
-entre 6 écrans : Dashboard, Adhérents, Rayons, Livres, Emprunts,
+entre 7 écrans : Dashboard, Adhérents, Rayons, Livres, Emprunts,
 Retours. Données de démonstration uniquement, aucun appel serveur.
 
 Règles métier visibles dans le formulaire Nouvel emprunt : seuls les
@@ -63,3 +63,6 @@ contraste lisible navy/blanc.
 La maquette sert de référence visuelle pour les vues
 Blade / Tailwind / Preline / Alpine.js de la version Laravel :
 mêmes tokens, mêmes composants, mêmes écrans.
+
+
+Écran **Connexion** ajouté : page plein écran sur fond dégradé navy, carte blanche centrée, e-mail + mot de passe (afficher/masquer), « Se souvenir de moi », « Mot de passe oublié ? », erreurs sous les champs ; « Se connecter » ouvre le dashboard et « Déconnexion » revient à la connexion. Correspond à US-12 (authentification administrateur, Must Have) ; aucun compte réel dans la maquette.

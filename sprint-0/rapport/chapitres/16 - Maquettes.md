@@ -7,7 +7,7 @@ sombre et cartes blanches arrondies. Fichier :
 `docs/conception/maquettes/index.html` (ouvrir dans un navigateur,
 aucun serveur nécessaire). Données de démonstration uniquement.
 
-## Les 6 écrans
+## Les 7 écrans
 
 1. **Dashboard** — 4 cartes statistiques (adhérents, livres
    disponibles, emprunts actifs, retards), listes « Retards à
@@ -46,3 +46,6 @@ Captures à réaliser depuis cette maquette et à déposer dans
 `maquette-dashboard.png`, `maquette-livres.png`,
 `maquette-emprunts.png`, puis les ajouter à la slide
 « Maquettes et interfaces » de la présentation finale.
+
+
+Écran **Connexion** ajouté : page plein écran sur fond dégradé navy, carte blanche centrée, e-mail + mot de passe (afficher/masquer), « Se souvenir de moi », « Mot de passe oublié ? », erreurs sous les champs ; « Se connecter » ouvre le dashboard et « Déconnexion » revient à la connexion. Correspond à US-12 (authentification administrateur, Must Have) ; aucun compte réel dans la maquette.
