@@ -1,6 +1,6 @@
 # UI Kit — Library Management System
 
-Repris des tokens réels de `src/public/assets/css/style.css`.
+Repris des tokens réels du prototype session 1 (`sesion-1/library-admin/public/assets/css/style.css`, branche `main`).
 
 ## 1. Principes
 

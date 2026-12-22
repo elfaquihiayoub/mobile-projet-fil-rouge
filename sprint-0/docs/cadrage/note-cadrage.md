@@ -34,7 +34,7 @@ amendes, notifications, tests automatisés.
 ## 5. Modèle de données (résumé du README)
 
 `adherent`, `rayon`, `exemplaire_livre` (→ rayon), `emprunt`
-(→ adherent, → exemplaire_livre). Détail dans `src/database/library.sql`.
+(→ adherent, → exemplaire_livre). Détail dans `sesion-1/library-admin/database/library.sql` (branche `main`).
 
 ## 6. Contraintes
 
@@ -45,18 +45,23 @@ amendes, notifications, tests automatisés.
 
 ## 7. Planning prévisionnel
 
-Sprint 0 cadrage/fondations → Sprint 1 durcissement CRUD →
-Sprint 2 authentification et recherche → Sprint 3 statistiques,
-tests et polish. Détail : `scrum/product-backlog.md`.
+Sprint 0 cadrage (16 pts) → Must Have du backlog (51 pts, dont
+l'authentification US-12) → Should Have (10) → Could Have (8).
+Total 17 stories, 69 points. Détail : `scrum/product-backlog.md`.
 
 ## 8. Risques et points à confirmer
 
-- Double emprunt du même exemplaire : à empêcher explicitement.
+- Double emprunt : déjà bloqué dans le prototype session 1
+  (livres disponibles + `isBookAvailable()`) ; à durcir et tester
+  en Laravel (US-09), sans contrainte base de données pour l'instant.
 - Suppression d'un adhérent/livre ayant des emprunts : bloquée par
   `ON DELETE RESTRICT`, message utilisateur à soigner.
-- Authentification absente : ne pas exposer l'app hors local avant Sprint 2.
+- Authentification : Must Have (US-12), comme un vrai projet ;
+  absente du prototype, ne pas exposer l'app hors local avant sa livraison.
+- Tests automatisés PHPUnit : Should Have (US-14), dans la stack cible.
 
 ## 9. Critère de sortie du Sprint 0
 
 Dossier sprint-0 complet (docs, backlog, maquette, rapport, présentation),
-code repris dans `src/`, installation locale documentée et vérifiable.
+prototype de référence sur `main` (`sesion-1/library-admin`),
+installation locale documentée et vérifiable.

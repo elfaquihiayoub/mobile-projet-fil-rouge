@@ -33,5 +33,5 @@ actifs et le compteur de retards se met à jour si besoin.
 
 Liste vide (message dédié), erreur de validation (message sous le champ),
 email déjà utilisé, suppression bloquée par une clé étrangère,
-livre déjà emprunté (à empêcher, backlog Sprint 1), retard affiché en
+livre déjà emprunté (déjà bloqué dans le prototype, à durcir/tester US-09), retard affiché en
 badge d'alerte.

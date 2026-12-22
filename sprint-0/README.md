@@ -64,7 +64,7 @@ sprint-0/
 ├── rapport/         Rapport du projet fil rouge
 ├── scrum/           Product backlog
 ├── sprints/         PV de revue et rétrospective du Sprint 0
-├── legacy/          Anciens travaux (sessions) — voir legacy/README.md
+├── (sessions)       Anciens travaux sur `main` : sesion-1, sesion-2, session-3, session-4
 └── (code)          Prototype sur `main` : `sesion-1/library-admin` (PHP MVC vanilla)
     ├── app/
     │   ├── controllers/  Dashboard, Adherent, Rayon, Livre, Emprunt, Retour
@@ -82,7 +82,7 @@ la vue dans le layout commun.
 
 ## 5. Modèle de données
 
-4 tables (voir `src/database/library.sql`) :
+4 tables (voir `sesion-1/library-admin/database/library.sql` sur `main`) :
 
 - `adherent` (id_adherent, nom, prenom, email UNIQUE, telephone)
 - `rayon` (id_rayon, nom_rayon, emplacement)
@@ -107,7 +107,7 @@ Suppressions protégées par `ON DELETE RESTRICT` sur les clés étrangères.
 ## 7. État du projet
 
 - Code existant repris de la session 1 (`sesion-1/library-admin` sur `main`)
-  et placé dans `src/` : CRUD adhérents/rayons/livres, emprunts, retours,
+  sur `main` (`sesion-1/library-admin`) : CRUD adhérents/rayons/livres, emprunts, retours,
   dashboard avec statistiques MySQL.
 - Sprint 0 = cadrage complet : vision, personas, backlog, maquette,
   rapport et présentation (ce dossier).
@@ -116,11 +116,11 @@ Suppressions protégées par `ON DELETE RESTRICT` sur les clés étrangères.
 
 ## 8. Installation (développement local)
 
-1. Copier `src/` dans le serveur local (`htdocs` sous XAMPP) ou pointer
-   le virtual host vers `src/public/`.
-2. Importer `src/database/library.sql` dans MySQL/phpMyAdmin
+1. Copier `sesion-1/library-admin/` (branche `main`) dans le serveur
+   local (`htdocs` sous XAMPP) ou pointer le virtual host vers son `public/`.
+2. Importer `sesion-1/library-admin/database/library.sql` dans MySQL/phpMyAdmin
    (crée la base `gestion_bibliotheque` + données de test).
-3. Vérifier les identifiants dans `src/config/database.php`.
+3. Vérifier les identifiants dans `sesion-1/library-admin/config/database.php`.
 4. Démarrer Apache et MySQL, puis ouvrir
    `http://localhost/library-admin/public/` (adapter selon le dossier).
 

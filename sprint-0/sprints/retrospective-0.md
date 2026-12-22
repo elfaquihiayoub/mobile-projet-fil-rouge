@@ -4,7 +4,7 @@
 
 Partir d'une structure d'exemple claire a évité d'oublier des livrables
 (backlog, PV, rétrospective). Le code existant était déjà en MVC propre,
-donc la reprise dans `src/` a été directe.
+donc la référence au prototype session 1 sur `main` a été directe.
 
 ## 2. Difficultés rencontrées
 

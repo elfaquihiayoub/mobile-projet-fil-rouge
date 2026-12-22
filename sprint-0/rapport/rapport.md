@@ -61,8 +61,8 @@ Voir [design_thinking/](design_thinking/design_thinking.md).
 
 ## Planification
 
-Sprint 0 cadrage (18 pts) → Sprint 1 CRUD durci (13) → Sprint 2
-sécurité (13) → Sprint 3 statistiques/tests (16). Total 60 points.
+Sprint 0 cadrage (16 pts) → Must Have (51, auth incluse) →
+Should Have (10) → Could Have (8). Total 17 stories, 69 points.
 
 ## Branche fonctionnelle
 
@@ -110,7 +110,7 @@ modèles Adherent/Rayon/Livre/Emprunt ; helpers CSRF et échappement.
 ### Diagramme de classes
 
 4 entités : Adherent, Rayon, ExemplaireLivre, Emprunt, avec les
-relations du schéma SQL. (À générer depuis `../src/database/library.sql`.)
+relations du schéma SQL. (À générer depuis `sesion-1/library-admin/database/library.sql` sur `main`.)
 
 ### Maquettes
 

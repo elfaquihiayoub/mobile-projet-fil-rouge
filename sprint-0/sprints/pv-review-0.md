@@ -10,8 +10,9 @@ repris proprement, avant de durcir les fonctionnalités.
 - Exemple de structure fourni : `mobile-projet-fil-rouge-sprint-0.zip`
   — structure reprise, contenu réécrit pour ce projet.
 - Code réel : `sesion-1/library-admin` sur la branche `main` du dépôt
-  `elfaquihiayoub/mobile-projet-fil-rouge`, copié dans `src/`.
-- Schéma réel : `src/database/library.sql` (4 tables).
+  `elfaquihiayoub/mobile-projet-fil-rouge`, prototype sur `main`
+  (`sesion-1/library-admin`, le site complet).
+- Schéma réel : `sesion-1/library-admin/database/library.sql` (4 tables).
 
 ## 3. Livrables vérifiés présents
 
@@ -23,7 +24,7 @@ code source complet (6 contrôleurs, 4 modèles, vues, CSS/JS, SQL).
 ## 4. Vérifications exécutées et résultats réels
 
 - Arborescence comparée à l'exemple : mêmes dossiers de premier niveau
-  (`docs`, `presentation`, `rapport`, `scrum`, `sprints`, `src`, `legacy`).
+  (`docs`, `presentation`, `rapport`, `scrum`, `sprints`).
 - Cohérence docs ↔ code : entités, routes (`dashboard`, `adherent`,
   `rayon`, `livre`, `emprunt`, `retour`) et tokens CSS repris du code.
 - **Non vérifié ici** : exécution sous XAMPP/MySQL sur le poste de
@@ -33,9 +34,10 @@ code source complet (6 contrôleurs, 4 modèles, vues, CSS/JS, SQL).
 ## 5. Écarts et limites constatés pendant la revue
 
 - Pas d'authentification réelle (lien Déconnexion = placeholder).
-- Double emprunt du même exemplaire pas encore empêché.
-- Aucun test automatisé ; anciens travaux non recopiés dans `legacy/`
-  (ils restent sur `main`, voir `legacy/README.md`).
+- Double emprunt déjà bloqué dans le prototype (livres disponibles +
+  `isBookAvailable()`) ; durcissement et test PHPUnit en US-09.
+- Aucun test automatisé pour l'instant (PHPUnit en US-14) ; anciens
+  travaux conservés sur `main` (sessions 1 à 4), non recopiés ici.
 - Pas de PDF de présentation généré : source Marp fournie.
 
 ## 6. Décision de revue
@@ -47,4 +49,4 @@ vérification locale XAMPP.
 
 1. Importer `library.sql`, lancer l'app, tester un cycle emprunt/retour.
 2. Pousser ce dossier `sprint-0/` sur la branche `sprint0` du dépôt.
-3. Démarrer US-06 (double emprunt).
+3. Démarrer US-02 (installation Laravel), puis US-09 (règles d'emprunt).

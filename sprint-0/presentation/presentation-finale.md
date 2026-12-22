@@ -50,7 +50,8 @@ amendes, notifications.
 ## 02 · MÉTHODOLOGIE DE TRAVAIL
 ### Scrum
 Sprint 0 cadrage → Sprint 1 durcissement CRUD → Sprint 2 sécurité →
-Sprint 3 statistiques et tests. Backlog : 60 points, 14 user stories.
+Must Have d'abord (auth incluse). Backlog : 69 points, 17 user stories
+(Epics, INVEST, MoSCoW, Fibonacci).
 
 ### Design Thinking
 Empathie (administrateur au comptoir) → définition du problème →
@@ -77,7 +78,7 @@ sans compte dans le MVP.
 - Un livre appartient à un seul rayon
 - Retour vide + date prévue dépassée = retard
 - Suppressions protégées par clés étrangères (`RESTRICT`)
-- Double emprunt à empêcher (Sprint 1)
+- Double emprunt déjà bloqué dans le prototype, à durcir/tester (US-09)
 
 ---
 
@@ -108,7 +109,7 @@ cartes statistiques, badges d'état, responsive.
 
 ## 06 · RÉALISATION
 ### Vérifié au Sprint 0
-Structure complète, docs cohérentes avec le code repris dans `src/`,
+Structure complète, docs cohérentes avec le prototype session 1 sur `main`,
 schéma SQL et données de test, maquette navigable.
 
 ### État d'avancement honnête
@@ -116,7 +117,7 @@ CRUD + emprunts/retours existants ; pas encore d'authentification,
 pas de tests automatisés, vérification XAMPP à faire en local.
 
 ### Suite des travaux
-Sprint 1 : double emprunt, recherche, messages métier.
+Sprint 1 : installation Laravel, catalogue, règles d'emprunt, auth.
 
 ---
 
