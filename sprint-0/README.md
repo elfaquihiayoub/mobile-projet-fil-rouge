@@ -4,7 +4,9 @@
 Auteur : Ayoub Elfaquihi — Solicode Tanger
 
 Application web d'administration d'une bibliothèque : tableau de bord,
-adhérents, rayons, livres, emprunts et retours, en PHP MVC avec MySQL.
+adhérents, rayons, livres, emprunts et retours.
+Stack cible : Laravel, MySQL, Tailwind CSS, Preline UI, Alpine.js,
+PHPUnit et Git (architecture MVC). Prototype session 1 : PHP MVC vanilla.
 
 ## 1. Le problème et la réponse
 
@@ -40,11 +42,16 @@ avec des statistiques visibles dès la page d'accueil.
 
 | Couche | Choix | Pourquoi |
 |---|---|---|
-| Langage | PHP (sans framework) | Comprendre MVC à la main avant Laravel |
-| Base de données | MySQL (`gestion_bibliotheque`) | Relationnel, clés étrangères, XAMPP |
-| Accès données | PDO, requêtes préparées | Protection contre les injections SQL |
-| Front | HTML5, CSS3, JavaScript vanilla | Léger, sans build, responsive |
-| Serveur local | Apache (XAMPP / Laragon / WAMP) | Environnement de formation |
+| Backend | Laravel (MVC) | Routes, formulaires, permissions, logique métier |
+| Base de données | MySQL (`gestion_bibliotheque`) | Migrations Laravel, clés étrangères |
+| Front | Blade, Tailwind CSS, Preline UI | Composants prêts, responsive |
+| Interactions | Alpine.js | Menus, confirmations, filtres sans rechargement |
+| Sécurité | Sécurité native Laravel | CSRF, hachage, politiques d'autorisation |
+| Tests | PHPUnit | Tests automatiques des fonctions importantes |
+| Versions | Git | Historique et partage du code |
+
+Prototype existant (session 1, branche `main`) : PHP MVC vanilla,
+PDO/requêtes préparées, HTML/CSS/JS vanilla, MySQL, XAMPP.
 
 Détail : [docs/cadrage/stack-technique.md](docs/cadrage/stack-technique.md)
 
@@ -58,7 +65,7 @@ sprint-0/
 ├── scrum/           Product backlog
 ├── sprints/         PV de revue et rétrospective du Sprint 0
 ├── legacy/          Anciens travaux (sessions) — voir legacy/README.md
-└── src/             Code de l'application (PHP MVC)
+└── (code)          Prototype sur `main` : `sesion-1/library-admin` (PHP MVC vanilla)
     ├── app/
     │   ├── controllers/  Dashboard, Adherent, Rayon, Livre, Emprunt, Retour
     │   ├── models/       Accès PDO (Adherent, Rayon, Livre, Emprunt)
@@ -132,8 +139,9 @@ Revue et rétrospective : dossier [sprints/](sprints/).
 
 ## 11. Questions fréquentes
 
-**Pourquoi PHP sans framework ?** Pour maîtriser MVC, le routage et PDO
-à la main ; la migration Laravel est une évolution possible.
+**Pourquoi deux stacks ?** La session 1 est un prototype PHP MVC vanilla
+qui a servi à maîtriser MVC et PDO à la main. La stack cible du projet
+est Laravel + Alpine.js (voir section 3).
 **Un livre = un exemplaire ?** Oui dans le MVP : chaque ligne de
 `exemplaire_livre` est un exemplaire physique rangé dans un rayon.
 **Comment un retard est-il calculé ?** Emprunt sans date de retour réelle
@@ -151,4 +159,4 @@ dont la date de retour prévue est dépassée.
 ## 13. Évolutions possibles
 
 Authentification admin, recherche/filtres avancés, catalogue public,
-réservations, rappels de retard, statistiques par rayon, migration Laravel.
+réservations, rappels de retard, statistiques par rayon, API Sanctum si besoin.

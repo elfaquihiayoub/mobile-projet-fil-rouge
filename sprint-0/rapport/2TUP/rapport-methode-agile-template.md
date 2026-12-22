@@ -8,7 +8,8 @@ emprunt/retour, règles métier. Sources : `../../docs/analyse/`,
 
 ## Branche technique
 
-Architecture MVC, stack PHP/MySQL/PDO, modèle de données 4 tables.
+Architecture MVC, stack cible Laravel/MySQL/Tailwind/Preline/Alpine,
+modèle de données 4 tables. Prototype session 1 : PHP MVC/PDO.
 Sources : `../../docs/cadrage/stack-technique.md`,
 `../architecture_du_system/`.
 

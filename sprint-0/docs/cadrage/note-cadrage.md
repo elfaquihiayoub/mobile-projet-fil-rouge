@@ -7,7 +7,8 @@ disponibilité inconnue, retards invisibles, historique absent.
 
 ## 2. Réponse apportée par le produit
 
-Un dashboard administrateur web (PHP MVC / MySQL) qui gère adhérents,
+Un dashboard administrateur web (stack cible Laravel / MySQL, prototype
+session 1 en PHP MVC vanilla) qui gère adhérents,
 rayons, livres, emprunts et retours, avec statistiques en page d'accueil.
 
 ## 3. Acteurs
@@ -37,7 +38,8 @@ amendes, notifications, tests automatisés.
 
 ## 6. Contraintes
 
-- Environnement de formation : XAMPP, PHP sans framework, MySQL.
+- Stack cible : Laravel, MySQL, Tailwind CSS, Preline UI, Alpine.js,
+  PHPUnit, Git. Prototype session 1 : PHP MVC vanilla sous XAMPP.
 - Un seul administrateur, pas de gestion multi-bibliothèques.
 - Interface en français, responsive (sidebar repliable sur mobile).
 

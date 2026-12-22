@@ -1,12 +1,16 @@
 # Branche technique
 
+Stack cible confirmée le 22/12/2026, reprise du Blog des Lauréats.
+
 | Élément | Choix |
 |---|---|
-| Langage | PHP, MVC maison |
-| Base de données | MySQL `gestion_bibliotheque`, utf8mb4 |
-| Accès données | PDO, requêtes préparées |
-| Front | HTML5, CSS3 (tokens), JavaScript vanilla |
-| Serveur | Apache / XAMPP |
-| Sécurité | CSRF, échappement HTML, validation serveur |
+| Backend | Laravel, architecture MVC |
+| Base de données | MySQL `gestion_bibliotheque`, migrations Laravel |
+| Front | Blade, Tailwind CSS, Preline UI |
+| Interactions | Alpine.js |
+| Sécurité | Sécurité native Laravel (CSRF, hachage, policies) |
+| Tests | PHPUnit |
+| Versions | Git |
+| Prototype session 1 | PHP MVC vanilla, PDO, XAMPP (branche `main`) |
 
 Justification complète : `../../docs/cadrage/stack-technique.md`.

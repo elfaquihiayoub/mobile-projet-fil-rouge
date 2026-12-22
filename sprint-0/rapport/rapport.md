@@ -14,7 +14,8 @@ Voir [Remerciements/Remerciements.md](Remerciements/Remerciements.md).
 
 Ce rapport présente le Sprint 0 du projet fil rouge : un système de
 gestion de bibliothèque avec tableau de bord administrateur, développé
-en PHP MVC et MySQL dans le cadre de la formation Solicode Tanger.
+avec une stack cible Laravel/MySQL (prototype session 1 en PHP MVC
+vanilla) dans le cadre de la formation Solicode Tanger.
 
 ## Contexte du projet
 
@@ -90,7 +91,8 @@ créer un emprunt, enregistrer un retour. (Schéma à dessiner depuis
 
 ### Stack technologique
 
-PHP MVC maison, MySQL, PDO, HTML/CSS/JS vanilla, XAMPP.
+Stack cible : Laravel, MySQL, Tailwind CSS, Preline UI, Alpine.js,
+PHPUnit, Git. Prototype session 1 : PHP MVC maison, PDO, XAMPP.
 Voir [Branch_Technique/](Branch_Technique/branch_tecnique.md).
 
 ### Architecture logicielle

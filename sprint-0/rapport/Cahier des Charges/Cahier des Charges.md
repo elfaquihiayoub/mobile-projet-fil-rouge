@@ -19,7 +19,9 @@ notifications, authentification (Sprint 2).
 
 ## 3. Contraintes
 
-PHP/MySQL sous XAMPP, interface française responsive, un seul
+Stack cible Laravel/MySQL/Tailwind/Preline/Alpine/PHPUnit/Git
+(prototype session 1 PHP MVC vanilla sous XAMPP), interface française
+responsive, un seul
 administrateur, données de test fournies (`library.sql`).
 
 ## Points d'attention

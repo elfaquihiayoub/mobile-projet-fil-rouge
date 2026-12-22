@@ -43,7 +43,8 @@ Grille statistiques 4 → 2 colonnes sous 960 px ; sidebar en tiroir
 coulissant sur mobile ; tableaux défilants horizontalement ;
 focus visible (`outline`) sur liens, boutons et champs.
 
-## 6. Correspondance avec la stack PHP (`src/`)
+## 6. Correspondance avec la stack cible
 
 Mêmes tokens et composants que `style.css` ; la maquette sert de
-référence visuelle avant de toucher aux vues PHP de `app/views/`.
+référence visuelle pour les vues Blade/Tailwind/Preline/Alpine de la
+version Laravel ; les tokens viennent du prototype session 1.

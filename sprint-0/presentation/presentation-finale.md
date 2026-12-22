@@ -84,7 +84,8 @@ MVC maison : `public/index.php` → contrôleurs → modèles PDO → vues.
 6 contrôleurs : Dashboard, Adherent, Rayon, Livre, Emprunt, Retour.
 
 ### Choix technologiques
-PHP sans framework (apprendre MVC), MySQL, PDO requêtes préparées,
+Laravel (MVC), MySQL, Tailwind CSS, Preline UI, Alpine.js, PHPUnit, Git.
+Prototype session 1 : PHP MVC vanilla, PDO requêtes préparées,
 HTML/CSS/JS vanilla, XAMPP.
 
 ---
