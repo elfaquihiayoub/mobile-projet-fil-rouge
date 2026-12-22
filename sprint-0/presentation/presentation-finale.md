@@ -51,8 +51,8 @@ style: |
 <!-- _paginate: false -->
 
 <div class="logos">
-  <img src="https://raw.githubusercontent.com/elfaquihiayoub/blog-des-laureats/sprint0/presentations/assets/ofppt.png" alt="Logo OFPPT" />
-  <img src="https://raw.githubusercontent.com/elfaquihiayoub/blog-des-laureats/sprint0/presentations/assets/solicode.png" alt="Logo Solicode" />
+  <img src="images/ofppt.png" alt="Logo OFPPT" />
+  <img src="images/solicode.png" alt="Logo Solicode" />
 </div>
 
 <div class="title-block">
