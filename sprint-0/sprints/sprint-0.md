@@ -6,7 +6,7 @@
 |---|---|
 | Projet | Library Management System — Admin Dashboard |
 | Durée | 3 semaines (dates exactes à confirmer) |
-| Product Owner | ES-SARAJ FOUAD (formateur) |
+| Product Owner | ES-SARRAJ FOUAD (formateur) |
 | Équipe | Ayoub Elfaquihi |
 | Stack cible | Laravel, MySQL, Tailwind CSS, Preline UI, Alpine.js, PHPUnit, Git |
 | Prototype existant | Session 1, PHP MVC vanilla (branche `main`, `sesion-1/library-admin`) |

@@ -1,7 +1,7 @@
 # Product Backlog initial — Library Management System
 
 > **Statut :** proposition à valider avec le Product Owner
-> (ES-SARAJ FOUAD, formateur). Sprint 0 : 3 semaines.
+> (ES-SARRAJ FOUAD, formateur). Sprint 0 : 3 semaines.
 > Stack cible : Laravel, MySQL, Tailwind CSS, Preline UI, Alpine.js,
 > PHPUnit, Git. Prototype existant : session 1, PHP MVC vanilla
 > (branche `main`, `sesion-1/library-admin`).

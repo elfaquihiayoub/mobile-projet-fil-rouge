@@ -41,7 +41,7 @@ réservations) : hors MVP, évolution possible après le Sprint 3.
 - **Besoins :** information fiable au comptoir, pas d'amende surprise.
 - **Limite v1 :** pas de compte, pas de réservation (Won't Have).
 
-### Formateur / Product Owner (ES-SARAJ FOUAD)
+### Formateur / Product Owner (ES-SARRAJ FOUAD)
 - **Objectif :** valider le cadrage, la méthode Scrum et la stack.
 - **Besoins :** backlog priorisé MoSCoW, critères d'acceptation,
   présentation claire du Sprint 0.
