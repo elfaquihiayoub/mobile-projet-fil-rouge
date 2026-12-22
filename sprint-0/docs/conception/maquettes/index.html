@@ -1,169 +1,298 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Library Management System — Maquette Preline / Tailwind</title>
+<title>Maktaba — Library Management System · Maquette Preline / Tailwind</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/preline@2.7.0/dist/preline.min.css">
-<script>tailwind.config={theme:{extend:{colors:{navy:'#16233f',brand:'#6366f1',teal2:'#0d9488'}}}}</script>
-<style>body{font-family:Aptos,"Segoe UI","Helvetica Neue",sans-serif} .navlink.active{background:#6366f1;color:#fff} .screen{display:none} .screen.active{display:block}</style>
-</head>
-<body class="bg-slate-100 text-slate-800">
-<div id="screen-login" class="fixed inset-0 z-50 grid place-items-center p-6" style="background:linear-gradient(155deg,#0f1c38 0%,#1e2a5a 55%,#3730a3 100%)">
-  <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 sm:p-10">
-    <div class="text-center mb-8"><div class="mx-auto mb-4 w-14 h-14 rounded-2xl bg-indigo-600 grid place-items-center text-white text-2xl font-extrabold">L</div>
-    <h1 class="text-2xl font-extrabold text-slate-900">Library Management System</h1>
-    <p class="text-sm text-slate-500 mt-1">Connexion administrateur</p></div>
-    <form onsubmit="return login(event)" class="space-y-5">
-      <div><label class="block text-sm font-semibold text-slate-700 mb-1.5" for="login-email">Adresse e-mail</label>
-      <input id="login-email" type="email" required placeholder="admin@bibliotheque.ma" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-      <p id="login-email-error" class="hidden text-xs text-red-600 mt-1.5">Entrez une adresse e-mail valide.</p></div>
-      <div><label class="block text-sm font-semibold text-slate-700 mb-1.5" for="login-password">Mot de passe</label>
-      <div class="relative"><input id="login-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-4 py-3 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-      <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm" aria-label="Afficher le mot de passe">👁</button></div>
-      <p id="login-password-error" class="hidden text-xs text-red-600 mt-1.5">Le mot de passe est requis.</p></div>
-      <div class="flex items-center justify-between text-sm"><label class="flex items-center gap-2 text-slate-600"><input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"> Se souvenir de moi</label>
-      <a href="#" onclick="toast('Réinitialisation — maquette de démonstration');return false" class="font-semibold text-indigo-600 hover:text-indigo-700">Mot de passe oublié ?</a></div>
-      <button type="submit" class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 shadow-sm transition">Se connecter</button>
-      <p class="text-center text-xs text-slate-400">Maquette de démonstration — aucun compte réel. Authentification : US-12 (Must Have).</p>
-    </form>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{colors:{cedar:'#012D1D',cedar2:'#1B4332',terra:'#A23E18',terra2:'#FFDBCF',alabaster:'#F9FAF6',surface:'#F3F4F1',hairline:'#C1C8C2',successbg:'#CFFBE2',warn:'#B45309',warnbg:'#FEF3C7',err:'#BA1A1A',errbg:'#FFDAD6'},fontFamily:{grotesk:['"Space Grotesk"','sans-serif'],sans:['"Instrument Sans"','sans-serif'],mono:['"Space Mono"','monospace']}}}}</script>
+<style>
+body{font-family:"Instrument Sans",sans-serif;background:#F9FAF6;color:#1c2420;font-variant-numeric:tabular-nums}
+h1,h2,h3,.kpi{font-family:"Space Grotesk",sans-serif;color:#012D1D}
+.mono{font-family:"Space Mono",monospace}
+.card{background:#fff;border:1px solid #C1C8C2;border-radius:16px}
+.btn{border-radius:12px;font-weight:600}
+.input{border-radius:12px;border:1px solid #C1C8C2;background:#fff;padding:.65rem 1rem;font-size:.9rem;width:100%}
+.input:focus{outline:none;border-color:#1B4332;box-shadow:0 0 0 3px #CFFBE2}
+.navlink{display:flex;align-items:center;gap:.7rem;padding:.65rem .9rem;border-radius:12px;color:#cfe3d8;font-size:.92rem;font-weight:500;width:100%;text-align:left}
+.navlink:hover{background:rgba(255,255,255,.08);color:#fff}
+.navlink.active{background:#1B4332;color:#fff}
+.screen{display:none}.screen.active{display:block}
+.pill{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.15rem .65rem;font-size:.75rem;font-weight:600;white-space:nowrap}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#5b6b60;font-weight:700;text-align:left;padding:.8rem 1.1rem;border-bottom:1px solid #C1C8C2;background:#F3F4F1}
+td{padding:.9rem 1.1rem;border-bottom:1px solid #e6eae4;font-size:.92rem;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(1,45,29,.45);padding:1rem}
+.modal.open{display:grid}
+.modal-card{background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(1,45,29,.25);width:100%;max-width:30rem;padding:1.6rem}
+#toast{position:fixed;bottom:1.4rem;right:1.4rem;z-index:70;background:#012D1D;color:#fff;border-radius:12px;padding:.8rem 1.2rem;font-size:.9rem;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;box-shadow:0 16px 40px rgba(1,45,29,.3)}
+#toast.show{opacity:1;transform:none}
+@media(max-width:900px){#sidebar{position:fixed;left:0;top:0;bottom:0;z-index:55;transform:translateX(-100%);transition:.25s}#sidebar.open{transform:none}#backdrop{display:none}#backdrop.open{display:block;position:fixed;inset:0;background:rgba(1,45,29,.45);z-index:54}}
+</style></head>
+<body>
+
+<!-- ============ CONNEXION (US-12) ============ -->
+<div id="screen-login" class="fixed inset-0 z-50 grid lg:grid-cols-[40%_60%]">
+  <div class="hidden lg:flex flex-col justify-between p-12 text-white" style="background:#012D1D">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl grid place-items-center" style="background:#1B4332"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+      <div><p class="font-grotesk font-bold text-xl leading-tight">Maktaba</p><p class="text-xs" style="color:#a9c6b4">Bibliothèque municipale &amp; universitaire</p></div>
+    </div>
+    <div>
+      <h1 class="text-4xl font-bold leading-tight text-white">La circulation du savoir, maîtrisée au comptoir.</h1>
+      <p class="mt-4 text-[15px] leading-relaxed" style="color:#cfe3d8">Adhérents, rayons, emprunts de 7 jours et retours quotidiens — tout le comptoir d'administration dans un seul outil simple et fiable.</p>
+      <div class="mt-10 flex gap-10">
+        <div><p class="kpi text-3xl font-bold text-white">410</p><p class="text-xs mt-1" style="color:#a9c6b4">Exemplaires</p></div>
+        <div><p class="kpi text-3xl font-bold text-white">128</p><p class="text-xs mt-1" style="color:#a9c6b4">Adhérents</p></div>
+        <div><p class="kpi text-3xl font-bold text-white">7 j</p><p class="text-xs mt-1" style="color:#a9c6b4">Durée d'emprunt</p></div>
+      </div>
+    </div>
+    <div class="flex justify-between text-xs mono" style="color:#a9c6b4"><span>Rabat · Maroc</span><span>v2.4 · US-12</span></div>
+  </div>
+  <div class="grid place-items-center p-6" style="background:#F9FAF6">
+    <div class="w-full max-w-md">
+      <div class="card p-8 sm:p-10">
+        <h2 class="text-2xl font-bold">Connexion administrateur</h2>
+        <p class="text-sm text-slate-500 mt-1.5 mb-7">Accédez au comptoir d'administration de la bibliothèque.</p>
+        <form onsubmit="return login(event)" class="space-y-5" novalidate>
+          <div><label class="block text-sm font-semibold mb-1.5" for="login-email">Adresse e-mail</label>
+            <input id="login-email" type="email" value="admin@bibliotheque.ma" class="input" autocomplete="username">
+            <p id="login-email-error" class="hidden text-xs mt-1.5" style="color:#BA1A1A">Entrez une adresse e-mail valide.</p></div>
+          <div><label class="block text-sm font-semibold mb-1.5" for="login-password">Mot de passe</label>
+            <div class="relative"><input id="login-password" type="password" value="maktaba2026" class="input pr-12" autocomplete="current-password">
+            <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="Afficher le mot de passe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            <p id="login-password-error" class="hidden text-xs mt-1.5" style="color:#BA1A1A">Le mot de passe est requis.</p></div>
+          <div class="flex items-center justify-between text-sm">
+            <label class="flex items-center gap-2 text-slate-600"><input type="checkbox" checked class="rounded" style="accent-color:#012D1D"> Se souvenir de moi</label>
+            <a href="#" onclick="toast('Réinitialisation — maquette de démonstration');return false" class="font-semibold" style="color:#A23E18">Mot de passe oublié ?</a></div>
+          <button type="submit" class="btn w-full py-3 text-white" style="background:#012D1D">Se connecter →</button>
+        </form>
+      </div>
+      <p class="text-center text-xs text-slate-400 mt-5">Maquette interactive Maktaba — données de démonstration uniquement.</p>
+    </div>
   </div>
 </div>
-<script>
-function togglePassword(){const i=document.getElementById('login-password');i.type=i.type==='password'?'text':'password';}
-function login(e){e.preventDefault();const em=document.getElementById('login-email'),pw=document.getElementById('login-password');
-document.getElementById('login-email-error').classList.toggle('hidden',em.checkValidity());
-document.getElementById('login-password-error').classList.toggle('hidden',pw.value.length>0);
-if(!em.checkValidity()||!pw.value)return false;
-document.getElementById('screen-login').classList.add('hidden');show('dashboard');toast('Bienvenue, Administrateur');return false;}
-function logout(){document.getElementById('screen-login').classList.remove('hidden');}
-</script>
 
+<div id="backdrop" onclick="toggleSidebar(false)"></div>
 <div class="flex min-h-screen">
-<!-- Sidebar sombre navy : navigation principale -->
-<aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full md:translate-x-0 transition-transform flex flex-col bg-[#16233f] text-slate-200 p-5">
-  <div class="flex items-center gap-3 mb-8"><div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-teal-500 grid place-items-center text-white font-extrabold text-lg">L</div>
-  <div><p class="font-bold text-white leading-tight">Library</p><p class="text-xs text-slate-400">Admin Dashboard</p></div></div>
-  <nav class="space-y-1 text-sm font-medium">
-    <button data-nav="dashboard" onclick="show('dashboard')" class="navlink active w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10">▦&nbsp;&nbsp;Dashboard</button>
-    <button data-nav="adherents" onclick="show('adherents')" class="navlink w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10">👥&nbsp;&nbsp;Adhérents</button>
-    <button data-nav="rayons" onclick="show('rayons')" class="navlink w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10">🗂&nbsp;&nbsp;Rayons</button>
-    <button data-nav="livres" onclick="show('livres')" class="navlink w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10">📚&nbsp;&nbsp;Livres</button>
-    <button data-nav="emprunts" onclick="show('emprunts')" class="navlink w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10">↗&nbsp;&nbsp;Emprunts</button>
-    <button data-nav="retours" onclick="show('retours')" class="navlink w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10">↩&nbsp;&nbsp;Retours <span class="ml-1 px-2 py-0.5 rounded-full bg-red-500 text-white text-xs">7</span></button>
-  </nav>
-  <div class="mt-auto text-sm border-t border-white/10 pt-4 flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-indigo-500 grid place-items-center text-white font-bold">A</div><div><p class="text-white font-semibold leading-tight">Administrateur</p><button onclick="logout()" class="text-xs text-slate-400 hover:text-white">Déconnexion</button></div></div>
-</aside>
-<div id="backdrop" class="hidden fixed inset-0 bg-black/40 z-30 md:hidden" onclick="toggleSidebar(false)"></div>
-
-<main class="flex-1 md:ml-64 p-5 md:p-8 max-w-7xl mx-auto w-full">
-  <!-- Topbar : recherche globale + action principale toujours visible -->
-  <div class="flex flex-wrap items-center gap-3 mb-7">
-    <button class="md:hidden rounded-xl bg-white border border-slate-300 px-3 py-2" onclick="toggleSidebar(true)" aria-label="Ouvrir le menu">☰</button>
-    <div class="flex-1 min-w-[220px]"><h1 id="page-title" class="text-2xl md:text-3xl font-extrabold text-[#16233f]">Bonjour, Administrateur</h1>
-    <p id="page-subtitle" class="text-sm text-slate-500 mt-1">Voici ce qui demande votre attention aujourd'hui.</p></div>
-    <input id="global-search" oninput="globalSearch(this.value)" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="🔎 Rechercher un livre, un adhérent…">
-    <button onclick="openEmprunt()" class="rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white font-semibold px-5 py-2.5 shadow">+ Nouvel emprunt</button>
+<!-- ============ SIDEBAR ============ -->
+<aside id="sidebar" class="w-[240px] shrink-0 flex flex-col p-5 text-white" style="background:#012D1D">
+  <div class="flex items-center gap-3 px-1 pb-6">
+    <div class="w-10 h-10 rounded-xl grid place-items-center" style="background:#1B4332"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+    <div><p class="font-grotesk font-bold text-lg leading-tight">Maktaba</p><p class="text-[11px]" style="color:#a9c6b4">Comptoir Admin</p></div>
   </div>
+  <nav class="space-y-1" id="nav">
+    <button class="navlink active" data-nav="dashboard" onclick="show('dashboard')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+    <button class="navlink" data-nav="adherents" onclick="show('adherents')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.6.3 4.7 1.9 5.4 4.8"/></svg>Adhérents</button>
+    <button class="navlink" data-nav="rayons" onclick="show('rayons')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V6a2 2 0 0 1 2-2h2v16"/><path d="M8 20V4h4v16"/><path d="M12 20l4.5-15 3.8 1.1L16 20"/><path d="M2 20h20"/></svg>Rayons</button>
+    <button class="navlink" data-nav="livres" onclick="show('livres')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Livres</button>
+    <button class="navlink" data-nav="emprunts" onclick="show('emprunts')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 3l4 4-4 4"/><path d="M21 7H8a5 5 0 0 0-5 5"/><path d="M7 21l-4-4 4-4"/><path d="M3 17h13a5 5 0 0 0 5-5"/></svg>Emprunts</button>
+    <button class="navlink" data-nav="retours" onclick="show('retours')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Retours<span class="ml-auto pill text-white" style="background:#A23E18">7</span></button>
+  </nav>
+  <div class="mt-auto pt-5 flex items-center gap-3" style="border-top:1px solid rgba(255,255,255,.12)">
+    <div class="w-10 h-10 rounded-full grid place-items-center text-white font-bold" style="background:#A23E18">A</div>
+    <div><p class="text-sm font-semibold leading-tight">Administrateur</p>
+    <button onclick="logout()" class="text-xs hover:text-white" style="color:#a9c6b4">Déconnexion</button></div>
+  </div>
+</aside>
 
-  <!-- ÉCRAN 1 : DASHBOARD -->
-  <section id="screen-dashboard" class="screen active">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border-t-4 border-indigo-500"><p class="text-sm text-slate-500">👥 Adhérents</p><p class="text-3xl font-extrabold mt-1 text-[#16233f]">128</p><p class="text-xs text-teal-600 mt-1 font-semibold">▲ 4 ce mois</p></div>
-      <div class="bg-white rounded-2xl p-5 shadow-sm border-t-4 border-teal-500"><p class="text-sm text-slate-500">📚 Livres disponibles</p><p class="text-3xl font-extrabold mt-1 text-[#16233f]">342</p><p class="text-xs text-slate-400 mt-1">sur 410 exemplaires</p></div>
-      <div class="bg-white rounded-2xl p-5 shadow-sm border-t-4 border-indigo-300"><p class="text-sm text-slate-500">↗ Emprunts actifs</p><p class="text-3xl font-extrabold mt-1 text-[#16233f]">68</p><p class="text-xs text-slate-400 mt-1">max 3 / adhérent · 7 jours</p></div>
-      <div class="bg-white rounded-2xl p-5 shadow-sm border-t-4 border-red-500"><p class="text-sm text-slate-500">⚠ Retards</p><p class="text-3xl font-extrabold mt-1 text-red-600">7</p><p class="text-xs text-red-500 mt-1 font-semibold">à traiter en priorité</p></div>
+<main class="flex-1 min-w-0 p-6">
+  <button class="btn lg:hidden mb-4 px-4 py-2 bg-white border" style="border-color:#C1C8C2" onclick="toggleSidebar(true)">☰ Menu</button>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="screen-dashboard" class="screen active">
+  <div class="flex flex-wrap items-end gap-4 mb-6">
+    <div class="mr-auto"><h1 class="text-[28px] font-bold">Bonjour, Administrateur</h1>
+    <p class="text-sm text-slate-500 mt-0.5">Voici ce qui demande votre attention aujourd'hui · Mardi 22 décembre 2026</p></div>
+    <input class="input" style="width:300px;max-width:100%" placeholder="Rechercher un livre ou un adhérent" onkeydown="if(event.key==='Enter'){show('livres');const i=document.querySelector('[data-filter=livres]');i.value=this.value;filterRows(i)}">
+    <button class="btn px-5 py-2.5 text-white" style="background:#A23E18" onclick="openEmprunt()">+ Nouvel emprunt</button>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+    <div class="card p-5"><p class="text-sm font-medium text-slate-500">Adhérents</p><p class="kpi text-4xl font-bold mt-2">128</p><p class="text-xs mt-2" style="color:#1B4332">+4 nouveaux ce mois</p></div>
+    <div class="card p-5"><p class="text-sm font-medium text-slate-500">Livres disponibles</p><p class="kpi text-4xl font-bold mt-2">342</p><p class="text-xs mt-2 text-slate-500">sur 410 exemplaires</p></div>
+    <div class="card p-5"><p class="text-sm font-medium text-slate-500">Emprunts actifs</p><p class="kpi text-4xl font-bold mt-2">68</p><p class="text-xs mt-2 text-slate-500">max 3 / adhérent · 7 jours</p></div>
+    <div class="card p-5"><p class="text-sm font-medium text-slate-500 flex items-center gap-1.5">Retards <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#BA1A1A" stroke-width="2"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg></p><p class="kpi text-4xl font-bold mt-2" style="color:#BA1A1A">7</p><p class="text-xs mt-2" style="color:#BA1A1A">à traiter en priorité</p></div>
+  </div>
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 items-start">
+    <div class="card xl:col-span-2 overflow-hidden">
+      <div class="flex items-center gap-3 p-5 pb-4"><h2 class="text-lg font-bold mr-auto">Retards à traiter</h2><span class="pill" style="background:#FFDAD6;color:#BA1A1A">Prioritaire</span></div>
+      <div class="overflow-x-auto"><table class="w-full min-w-[520px]"><thead><tr><th>Livre &amp; adhérent</th><th>Retard</th><th>Action</th></tr></thead><tbody>
+        <tr><td><p class="font-semibold">Le Petit Prince</p><p class="text-xs text-slate-500">Sara Benali · Littérature</p></td><td><span class="pill mono" style="background:#FFDAD6;color:#BA1A1A">3 jours</span></td><td><button class="btn px-3.5 py-1.5 text-sm text-white" style="background:#012D1D" onclick="validerRetour(this)">Valider le retour</button></td></tr>
+        <tr><td><p class="font-semibold">Clean Code</p><p class="text-xs text-slate-500">Mehdi El Fassi · Informatique</p></td><td><span class="pill mono" style="background:#FEF3C7;color:#B45309">1 jour</span></td><td><button class="btn px-3.5 py-1.5 text-sm text-white" style="background:#012D1D" onclick="validerRetour(this)">Valider le retour</button></td></tr>
+        <tr><td><p class="font-semibold">Histoire du Maroc</p><p class="text-xs text-slate-500">Karim Tazi · Histoire</p></td><td><span class="pill mono" style="background:#FFDAD6;color:#BA1A1A">2 jours</span></td><td><button class="btn px-3.5 py-1.5 text-sm text-white" style="background:#012D1D" onclick="validerRetour(this)">Valider le retour</button></td></tr>
+      </tbody></table></div>
+      <div class="flex justify-between items-center p-5 pt-4 text-sm"><button class="font-semibold" style="color:#012D1D" onclick="show('retours')">Voir tous les retours →</button><span class="text-xs text-slate-400">Aucune amende de retard</span></div>
     </div>
-    <div class="grid lg:grid-cols-2 gap-4">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5"><h2 class="font-bold text-[#16233f] mb-2">⚠ Retards à traiter</h2><ul class="divide-y text-sm">
-        <li class="py-3 flex justify-between gap-3"><span><b>Le Petit Prince</b><br><span class="text-slate-500">Sara Benali · retour prévu il y a 3 jours</span></span><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">En retard</span></li>
-        <li class="py-3 flex justify-between gap-3"><span><b>Clean Code</b><br><span class="text-slate-500">Mehdi El Fassi · retour prévu hier</span></span><span class="h-fit px-2.5 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold">1 jour</span></li></ul>
-        <button onclick="show('retours')" class="mt-3 text-indigo-600 font-semibold text-sm hover:underline">Voir tous les retours →</button></div>
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5"><h2 class="font-bold text-[#16233f] mb-2">↩ Retours du jour</h2><ul class="divide-y text-sm">
-        <li class="py-3 flex justify-between gap-3"><span><b>Les Misérables</b><br><span class="text-slate-500">Omar Khalil</span></span><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Aujourd’hui</span></li>
-        <li class="py-3 flex justify-between gap-3"><span><b>Database Design</b><br><span class="text-slate-500">Lina Rahmani</span></span><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Aujourd’hui</span></li></ul>
-        <button onclick="show('emprunts')" class="mt-3 text-indigo-600 font-semibold text-sm hover:underline">Voir les emprunts actifs →</button></div>
+    <div class="space-y-4">
+      <div class="card p-5">
+        <div class="flex items-center gap-3 mb-4"><h2 class="text-lg font-bold mr-auto">Retours du jour</h2><span class="pill" style="background:#CFFBE2;color:#1B4332">Aujourd'hui</span></div>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3"><div class="mr-auto"><p class="font-semibold text-sm">Les Misérables</p><p class="text-xs text-slate-500">Omar Khalil · Quota <span class="mono">3/3</span></p></div><button class="btn px-3.5 py-1.5 text-sm border" style="border-color:#C1C8C2;color:#012D1D" onclick="validerRetour(this)">Valider</button></div>
+          <div class="flex items-center gap-3"><div class="mr-auto"><p class="font-semibold text-sm">Database Design</p><p class="text-xs text-slate-500">Lina Rahmani · Quota <span class="mono">1/3</span></p></div><button class="btn px-3.5 py-1.5 text-sm border" style="border-color:#C1C8C2;color:#012D1D" onclick="validerRetour(this)">Valider</button></div>
+        </div>
+        <button class="font-semibold text-sm mt-5" style="color:#012D1D" onclick="show('emprunts')">Voir les emprunts actifs →</button>
+      </div>
+      <div class="card p-5" style="background:#F3F4F1">
+        <h2 class="text-lg font-bold mb-3">Règles de circulation</h2>
+        <ul class="text-sm space-y-2.5 text-slate-700">
+          <li class="flex gap-2.5"><span style="color:#A23E18">●</span>Durée d'emprunt : <strong>7 jours</strong></li>
+          <li class="flex gap-2.5"><span style="color:#A23E18">●</span>Maximum <strong>3 emprunts simultanés</strong> par adhérent</li>
+          <li class="flex gap-2.5"><span style="color:#A23E18">●</span><strong>Double emprunt bloqué</strong> : un exemplaire déjà emprunté ne peut pas être prêté</li>
+        </ul>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="screen-adherents" class="screen"><div class="flex flex-wrap gap-3 mb-4"><input data-filter="adherents" oninput="filterRows(this)" class="flex-1 min-w-[220px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="🔎 Rechercher un adhérent…"><button onclick="openForm('Nouvel adhérent')" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 shadow-sm">+ Nouvel adhérent</button></div>
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto"><table class="w-full text-sm min-w-[720px]"><thead class="bg-slate-50"><tr><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Adhérent</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Email</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Téléphone</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Emprunts</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Statut</th><th class='px-5 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-500'>Actions</th></tr></thead><tbody id="tbody-adherents"><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Sara Benali</td><td class='px-5 py-4 text-slate-600'>sara.benali@exemple.ma</td><td class='px-5 py-4 text-slate-600'>0612 34 56 78</td><td class='px-5 py-4 text-slate-600'>2 emprunts actifs</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Actif</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Yassine Amrani</td><td class='px-5 py-4 text-slate-600'>yassine.amrani@exemple.ma</td><td class='px-5 py-4 text-slate-600'>0661 22 33 44</td><td class='px-5 py-4 text-slate-600'>1 emprunt actif</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Actif</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Omar Khalil</td><td class='px-5 py-4 text-slate-600'>omar.khalil@exemple.ma</td><td class='px-5 py-4 text-slate-600'>0670 11 22 33</td><td class='px-5 py-4 text-slate-600'>3 emprunts actifs</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-700">Quota atteint</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Lina Rahmani</td><td class='px-5 py-4 text-slate-600'>lina.rahmani@exemple.ma</td><td class='px-5 py-4 text-slate-600'>0655 44 33 22</td><td class='px-5 py-4 text-slate-600'>0 emprunt</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Actif</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Mehdi El Fassi</td><td class='px-5 py-4 text-slate-600'>mehdi.elfassi@exemple.ma</td><td class='px-5 py-4 text-slate-600'>0699 88 77 66</td><td class='px-5 py-4 text-slate-600'>1 emprunt en retard</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">Retard</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr></tbody></table><div id="empty-adherents" class="hidden p-10 text-center text-slate-500"><p class="text-4xl mb-2">🔍</p><p class="font-semibold text-[#16233f]">Aucun résultat</p><p class="text-sm">Essayez un autre mot-clé.</p></div></div></section>
-  <section id="screen-rayons" class="screen"><div class="flex flex-wrap gap-3 mb-4"><input data-filter="rayons" oninput="filterRows(this)" class="flex-1 min-w-[220px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="🔎 Rechercher un rayon…"><button onclick="openForm('Nouveau rayon')" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 shadow-sm">+ Nouveau rayon</button></div>
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto"><table class="w-full text-sm min-w-[720px]"><thead class="bg-slate-50"><tr><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Rayon</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Description</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Livres</th><th class='px-5 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-500'>Actions</th></tr></thead><tbody id="tbody-rayons"><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Informatique</td><td class='px-5 py-4 text-slate-600'>Programmation, bases de données, réseaux</td><td class='px-5 py-4 text-slate-600'>86 livres</td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Littérature</td><td class='px-5 py-4 text-slate-600'>Romans, poésie, théâtre</td><td class='px-5 py-4 text-slate-600'>124 livres</td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Sciences</td><td class='px-5 py-4 text-slate-600'>Physique, mathématiques, biologie</td><td class='px-5 py-4 text-slate-600'>73 livres</td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Histoire</td><td class='px-5 py-4 text-slate-600'>Histoire du Maroc et du monde</td><td class='px-5 py-4 text-slate-600'>58 livres</td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Jeunesse</td><td class='px-5 py-4 text-slate-600'>Albums et romans jeunesse</td><td class='px-5 py-4 text-slate-600'>69 livres</td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr></tbody></table><div id="empty-rayons" class="hidden p-10 text-center text-slate-500"><p class="text-4xl mb-2">🔍</p><p class="font-semibold text-[#16233f]">Aucun résultat</p><p class="text-sm">Essayez un autre mot-clé.</p></div></div></section>
-  <section id="screen-livres" class="screen"><div class="flex flex-wrap gap-3 mb-4"><input data-filter="livres" oninput="filterRows(this)" class="flex-1 min-w-[220px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="🔎 Rechercher un livre, un auteur…"><button onclick="openForm('Nouveau livre')" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 shadow-sm">+ Nouveau livre</button></div>
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto"><table class="w-full text-sm min-w-[720px]"><thead class="bg-slate-50"><tr><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Titre</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Auteur</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Rayon</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Disponibilité</th><th class='px-5 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-500'>Actions</th></tr></thead><tbody id="tbody-livres"><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Le Petit Prince</td><td class='px-5 py-4 text-slate-600'>Antoine de Saint-Exupéry</td><td class='px-5 py-4 text-slate-600'>Littérature</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-700">Emprunté</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Clean Code</td><td class='px-5 py-4 text-slate-600'>Robert C. Martin</td><td class='px-5 py-4 text-slate-600'>Informatique</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Disponible</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Les Misérables</td><td class='px-5 py-4 text-slate-600'>Victor Hugo</td><td class='px-5 py-4 text-slate-600'>Littérature</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Disponible</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Database Design</td><td class='px-5 py-4 text-slate-600'>Exemple Auteur</td><td class='px-5 py-4 text-slate-600'>Informatique</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-700">Emprunté</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Histoire du Maroc</td><td class='px-5 py-4 text-slate-600'>Exemple Auteur</td><td class='px-5 py-4 text-slate-600'>Histoire</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Disponible</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Physique Générale</td><td class='px-5 py-4 text-slate-600'>Exemple Auteur</td><td class='px-5 py-4 text-slate-600'>Sciences</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Disponible</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr></tbody></table><div id="empty-livres" class="hidden p-10 text-center text-slate-500"><p class="text-4xl mb-2">🔍</p><p class="font-semibold text-[#16233f]">Aucun résultat</p><p class="text-sm">Essayez un autre mot-clé.</p></div></div></section>
-  <section id="screen-emprunts" class="screen"><div class="flex flex-wrap gap-3 mb-4"><input data-filter="emprunts" oninput="filterRows(this)" class="flex-1 min-w-[220px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="🔎 Rechercher un emprunt…"><button onclick="openForm('Nouvel emprunt')" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 shadow-sm">+ Nouvel emprunt</button></div>
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto"><table class="w-full text-sm min-w-[720px]"><thead class="bg-slate-50"><tr><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Adhérent</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Livre</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Date d’emprunt</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Retour prévu</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Statut</th><th class='px-5 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-500'>Actions</th></tr></thead><tbody id="tbody-emprunts"><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Sara Benali</td><td class='px-5 py-4 text-slate-600'>Le Petit Prince</td><td class='px-5 py-4 text-slate-600'>15/12/2026</td><td class='px-5 py-4 text-slate-600'>22/12/2026</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">En retard</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Yassine Amrani</td><td class='px-5 py-4 text-slate-600'>Database Design</td><td class='px-5 py-4 text-slate-600'>18/12/2026</td><td class='px-5 py-4 text-slate-600'>25/12/2026</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">En cours</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Omar Khalil</td><td class='px-5 py-4 text-slate-600'>Clean Code</td><td class='px-5 py-4 text-slate-600'>20/12/2026</td><td class='px-5 py-4 text-slate-600'>27/12/2026</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">En cours</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Lina Rahmani</td><td class='px-5 py-4 text-slate-600'>Les Misérables</td><td class='px-5 py-4 text-slate-600'>21/12/2026</td><td class='px-5 py-4 text-slate-600'>28/12/2026</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">En cours</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-indigo-600 font-semibold hover:underline" onclick="toast('Modification — maquette de démonstration')">Modifier</button> <button class="text-red-600 font-semibold hover:underline ml-3" onclick="askDelete(this)">Supprimer</button></td></tr></tbody></table><div id="empty-emprunts" class="hidden p-10 text-center text-slate-500"><p class="text-4xl mb-2">🔍</p><p class="font-semibold text-[#16233f]">Aucun résultat</p><p class="text-sm">Essayez un autre mot-clé.</p></div></div></section>
-  <section id="screen-retours" class="screen"><div class="flex flex-wrap gap-3 mb-4"><input data-filter="retours" oninput="filterRows(this)" class="flex-1 min-w-[220px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="🔎 Rechercher un retour…"><button onclick="openForm('Enregistrer un retour')" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 shadow-sm">+ Enregistrer un retour</button></div>
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto"><table class="w-full text-sm min-w-[720px]"><thead class="bg-slate-50"><tr><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Adhérent</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Livre</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Retour prévu</th><th class='px-5 py-3 text-left text-xs font-bold uppercase tracking-wide text-slate-500'>Échéance</th><th class='px-5 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-500'>Actions</th></tr></thead><tbody id="tbody-retours"><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Omar Khalil</td><td class='px-5 py-4 text-slate-600'>Les Misérables</td><td class='px-5 py-4 text-slate-600'>22/12/2026</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Aujourd’hui</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-teal-700 font-semibold hover:underline" onclick="confirmReturn(this)">Valider le retour</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Lina Rahmani</td><td class='px-5 py-4 text-slate-600'>Database Design</td><td class='px-5 py-4 text-slate-600'>22/12/2026</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Aujourd’hui</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-teal-700 font-semibold hover:underline" onclick="confirmReturn(this)">Valider le retour</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Sara Benali</td><td class='px-5 py-4 text-slate-600'>Le Petit Prince</td><td class='px-5 py-4 text-slate-600'>22/12/2026</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">En retard</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-teal-700 font-semibold hover:underline" onclick="confirmReturn(this)">Valider le retour</button></td></tr><tr class='hover:bg-slate-50 border-t border-slate-100'><td class='px-5 py-4 font-semibold text-[#16233f]'>Yassine Amrani</td><td class='px-5 py-4 text-slate-600'>Clean Code</td><td class='px-5 py-4 text-slate-600'>23/12/2026</td><td class='px-5 py-4 text-slate-600'><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Demain</span></td><td class='px-5 py-4 text-right whitespace-nowrap'><button class="text-teal-700 font-semibold hover:underline" onclick="confirmReturn(this)">Valider le retour</button></td></tr></tbody></table><div id="empty-retours" class="hidden p-10 text-center text-slate-500"><p class="text-4xl mb-2">🔍</p><p class="font-semibold text-[#16233f]">Aucun résultat</p><p class="text-sm">Essayez un autre mot-clé.</p></div></div></section>
+<!-- ============ ADHÉRENTS ============ -->
+<section id="screen-adherents" class="screen">
+  <div class="flex flex-wrap items-end gap-4 mb-6"><div class="mr-auto"><h1 class="text-[28px] font-bold">Adhérents</h1><p class="text-sm text-slate-500 mt-0.5">128 adhérents inscrits · quota maximum 3 emprunts simultanés</p></div>
+  <button class="btn px-5 py-2.5 text-white" style="background:#012D1D" onclick="openForm('Nouvel adhérent')">+ Nouvel adhérent</button></div>
+  <input data-filter="adherents" oninput="filterRows(this)" class="input mb-4" placeholder="Rechercher un adhérent…">
+  <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full min-w-[640px]" data-table="adherents"><thead><tr><th>Adhérent</th><th>E-mail</th><th>Emprunts actifs</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+    <tr><td class="font-semibold">Sara Benali</td><td>sara.benali@exemple.ma</td><td class="mono">2/3</td><td><span class="pill" style="background:#CFFBE2;color:#1B4332">Actif</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Omar Khalil</td><td>omar.khalil@exemple.ma</td><td class="mono">3/3</td><td><span class="pill" style="background:#FEF3C7;color:#B45309">Quota atteint</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Lina Rahmani</td><td>lina.rahmani@exemple.ma</td><td class="mono">1/3</td><td><span class="pill" style="background:#CFFBE2;color:#1B4332">Actif</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Mehdi El Fassi</td><td>mehdi.elfassi@exemple.ma</td><td class="mono">2/3</td><td><span class="pill" style="background:#FFDAD6;color:#BA1A1A">En retard</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Karim Tazi</td><td>karim.tazi@exemple.ma</td><td class="mono">1/3</td><td><span class="pill" style="background:#FFDAD6;color:#BA1A1A">En retard</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+  </tbody></table></div><p class="empty hidden p-8 text-center text-sm text-slate-400">Aucun résultat pour cette recherche.</p></div>
+</section>
 
-  <p class="text-xs text-slate-400 mt-8">Maquette interactive Preline UI + Tailwind CSS — données de démonstration uniquement, aucun appel serveur. Règles : emprunt 7 jours, maximum 3 livres par adhérent, pas d'amende de retard, double emprunt bloqué.</p>
-</main>
-</div>
+<!-- ============ RAYONS ============ -->
+<section id="screen-rayons" class="screen">
+  <div class="flex flex-wrap items-end gap-4 mb-6"><div class="mr-auto"><h1 class="text-[28px] font-bold">Rayons</h1><p class="text-sm text-slate-500 mt-0.5">Organisation du catalogue par rayon</p></div>
+  <button class="btn px-5 py-2.5 text-white" style="background:#012D1D" onclick="openForm('Nouveau rayon')">+ Nouveau rayon</button></div>
+  <input data-filter="rayons" oninput="filterRows(this)" class="input mb-4" placeholder="Rechercher un rayon…">
+  <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full min-w-[560px]" data-table="rayons"><thead><tr><th>Rayon</th><th>Exemplaires</th><th>Disponibles</th><th>Actions</th></tr></thead><tbody>
+    <tr><td class="font-semibold">Littérature</td><td class="mono">140</td><td class="mono">118</td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Informatique</td><td class="mono">95</td><td class="mono">74</td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Histoire</td><td class="mono">80</td><td class="mono">69</td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Sciences</td><td class="mono">55</td><td class="mono">47</td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Jeunesse</td><td class="mono">40</td><td class="mono">34</td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+  </tbody></table></div><p class="empty hidden p-8 text-center text-sm text-slate-400">Aucun résultat pour cette recherche.</p></div>
+</section>
 
-<!-- Modale : nouvel emprunt (règles métier visibles) -->
-<div id="modal-emprunt" class="hidden fixed inset-0 z-50 bg-black/50 grid place-items-center p-4">
- <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6">
-  <h2 class="text-xl font-extrabold text-[#16233f] mb-1">Nouvel emprunt</h2><p class="text-sm text-slate-500 mb-5">Seuls les livres disponibles sont proposés : le double emprunt est bloqué.</p>
-  <label class="block text-sm font-semibold mb-1">Adhérent</label>
-  <select id="emp-adherent" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 mb-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">Choisir un adhérent…</option><option>Sara Benali (2/3 emprunts)</option><option>Yassine Amrani (1/3)</option><option>Omar Khalil (3/3 — quota atteint)</option><option>Lina Rahmani (0/3)</option></select>
-  <p id="err-adherent" class="hidden text-sm text-red-600 mb-3">Choisissez un adhérent. Maximum 3 livres par adhérent.</p>
-  <label class="block text-sm font-semibold mb-1 mt-3">Livre disponible</label>
-  <select id="emp-livre" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 mb-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">Choisir un livre disponible…</option><option>Clean Code — Informatique</option><option>Les Misérables — Littérature</option><option>Histoire du Maroc — Histoire</option><option>Physique Générale — Sciences</option></select>
-  <p id="err-livre" class="hidden text-sm text-red-600 mb-3">Choisissez un livre disponible.</p>
-  <div class="grid grid-cols-2 gap-3 mt-3"><div><label class="block text-sm font-semibold mb-1">Date d'emprunt</label><input id="emp-debut" type="date" class="w-full rounded-xl border border-slate-300 px-4 py-2.5"></div>
-  <div><label class="block text-sm font-semibold mb-1">Retour prévu (+7 jours)</label><input id="emp-retour" type="date" readonly class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-slate-600"></div></div>
-  <p class="text-xs text-slate-500 mt-3">Durée : 7 jours · Maximum 3 livres par adhérent · Aucune amende de retard.</p>
-  <div class="flex justify-end gap-3 mt-6"><button onclick="closeModal('modal-emprunt')" class="rounded-xl border border-slate-300 px-5 py-2.5 font-semibold">Annuler</button><button onclick="submitEmprunt()" class="rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white px-5 py-2.5 font-semibold">Enregistrer l'emprunt</button></div>
- </div>
-</div>
+<!-- ============ LIVRES ============ -->
+<section id="screen-livres" class="screen">
+  <div class="flex flex-wrap items-end gap-4 mb-6"><div class="mr-auto"><h1 class="text-[28px] font-bold">Livres</h1><p class="text-sm text-slate-500 mt-0.5">410 exemplaires · 342 disponibles</p></div>
+  <button class="btn px-5 py-2.5 text-white" style="background:#012D1D" onclick="openForm('Nouveau livre')">+ Nouveau livre</button></div>
+  <input data-filter="livres" oninput="filterRows(this)" class="input mb-4" placeholder="Rechercher un livre, un auteur…">
+  <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full min-w-[680px]" data-table="livres"><thead><tr><th>Titre</th><th>Auteur</th><th>Rayon</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+    <tr><td class="font-semibold">Le Petit Prince</td><td>Antoine de Saint-Exupéry</td><td>Littérature</td><td><span class="pill" style="background:#FFDBCF;color:#A23E18">Emprunté</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Clean Code</td><td>Robert C. Martin</td><td>Informatique</td><td><span class="pill" style="background:#FFDBCF;color:#A23E18">Emprunté</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Les Misérables</td><td>Victor Hugo</td><td>Littérature</td><td><span class="pill" style="background:#FFDBCF;color:#A23E18">Emprunté</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Database Design</td><td>Ex. démo</td><td>Informatique</td><td><span class="pill" style="background:#FFDBCF;color:#A23E18">Emprunté</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">L'Étranger</td><td>Albert Camus</td><td>Littérature</td><td><span class="pill" style="background:#CFFBE2;color:#1B4332">Disponible</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+    <tr><td class="font-semibold">Introduction aux algorithmes</td><td>Ex. démo</td><td>Informatique</td><td><span class="pill" style="background:#CFFBE2;color:#1B4332">Disponible</span></td><td class="space-x-2"><button class="btn px-3 py-1.5 text-sm border" style="border-color:#C1C8C2" onclick="toast('Modification — maquette')">Modifier</button><button class="btn px-3 py-1.5 text-sm" style="background:#FFDAD6;color:#BA1A1A" onclick="askDelete(this)">Supprimer</button></td></tr>
+  </tbody></table></div><p class="empty hidden p-8 text-center text-sm text-slate-400">Aucun résultat pour cette recherche.</p></div>
+</section>
 
-<!-- Modale : formulaire générique -->
-<div id="modal-form" class="hidden fixed inset-0 z-50 bg-black/50 grid place-items-center p-4">
- <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-6"><h2 id="form-title" class="text-xl font-extrabold text-[#16233f] mb-5">Nouveau</h2>
-  <label class="block text-sm font-semibold mb-1">Nom / Titre *</label><input id="form-name" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Saisir…">
-  <p id="err-name" class="hidden text-sm text-red-600 mt-1">Ce champ est obligatoire.</p>
-  <label class="block text-sm font-semibold mb-1 mt-4">Description</label><textarea class="w-full rounded-xl border border-slate-300 px-4 py-2.5" rows="3" placeholder="Optionnel"></textarea>
-  <div class="flex justify-end gap-3 mt-6"><button onclick="closeModal('modal-form')" class="rounded-xl border border-slate-300 px-5 py-2.5 font-semibold">Annuler</button><button onclick="submitForm()" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 font-semibold">Enregistrer</button></div>
- </div>
-</div>
+<!-- ============ EMPRUNTS ============ -->
+<section id="screen-emprunts" class="screen">
+  <div class="flex flex-wrap items-end gap-4 mb-6"><div class="mr-auto"><h1 class="text-[28px] font-bold">Emprunts</h1><p class="text-sm text-slate-500 mt-0.5">68 emprunts actifs · durée 7 jours · aucune amende</p></div>
+  <button class="btn px-5 py-2.5 text-white" style="background:#A23E18" onclick="openEmprunt()">+ Nouvel emprunt</button></div>
+  <input data-filter="emprunts" oninput="filterRows(this)" class="input mb-4" placeholder="Rechercher un emprunt…">
+  <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full min-w-[720px]" data-table="emprunts"><thead><tr><th>Livre</th><th>Adhérent</th><th>Date d'emprunt</th><th>Retour prévu</th><th>Statut</th></tr></thead><tbody>
+    <tr><td class="font-semibold">Le Petit Prince</td><td>Sara Benali</td><td class="mono">12/12/2026</td><td class="mono">19/12/2026</td><td><span class="pill" style="background:#FFDAD6;color:#BA1A1A">En retard · 3 j</span></td></tr>
+    <tr><td class="font-semibold">Histoire du Maroc</td><td>Karim Tazi</td><td class="mono">13/12/2026</td><td class="mono">20/12/2026</td><td><span class="pill" style="background:#FFDAD6;color:#BA1A1A">En retard · 2 j</span></td></tr>
+    <tr><td class="font-semibold">Clean Code</td><td>Mehdi El Fassi</td><td class="mono">14/12/2026</td><td class="mono">21/12/2026</td><td><span class="pill" style="background:#FEF3C7;color:#B45309">En retard · 1 j</span></td></tr>
+    <tr><td class="font-semibold">Les Misérables</td><td>Omar Khalil</td><td class="mono">15/12/2026</td><td class="mono">22/12/2026</td><td><span class="pill" style="background:#FEF3C7;color:#B45309">Retour aujourd'hui</span></td></tr>
+    <tr><td class="font-semibold">Database Design</td><td>Lina Rahmani</td><td class="mono">15/12/2026</td><td class="mono">22/12/2026</td><td><span class="pill" style="background:#FEF3C7;color:#B45309">Retour aujourd'hui</span></td></tr>
+    <tr><td class="font-semibold">L'Étranger</td><td>Sara Benali</td><td class="mono">20/12/2026</td><td class="mono">27/12/2026</td><td><span class="pill" style="background:#CFFBE2;color:#1B4332">En cours</span></td></tr>
+  </tbody></table></div><p class="empty hidden p-8 text-center text-sm text-slate-400">Aucun résultat pour cette recherche.</p></div>
+</section>
 
-<!-- Modale Preline-style : confirmation de suppression -->
-<div id="modal-delete" class="hidden fixed inset-0 z-50 bg-black/50 grid place-items-center p-4">
- <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 text-center"><p class="text-4xl mb-3">🗑</p>
-  <h2 class="text-lg font-extrabold text-[#16233f]">Supprimer cet élément ?</h2><p id="delete-label" class="text-sm text-slate-500 mt-2"></p>
-  <div class="flex justify-center gap-3 mt-6"><button onclick="closeModal('modal-delete')" class="rounded-xl border border-slate-300 px-5 py-2.5 font-semibold">Annuler</button><button onclick="doDelete()" class="rounded-xl bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 font-semibold">Oui, supprimer</button></div>
- </div>
-</div>
+<!-- ============ RETOURS ============ -->
+<section id="screen-retours" class="screen">
+  <div class="flex flex-wrap items-end gap-4 mb-6"><div class="mr-auto"><h1 class="text-[28px] font-bold">Retours</h1><p class="text-sm text-slate-500 mt-0.5">7 retards à traiter · retours du jour en priorité</p></div>
+  <button class="btn px-5 py-2.5 text-white" style="background:#012D1D" onclick="openForm('Enregistrer un retour')">+ Enregistrer un retour</button></div>
+  <input data-filter="retours" oninput="filterRows(this)" class="input mb-4" placeholder="Rechercher un retour…">
+  <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full min-w-[680px]" data-table="retours"><thead><tr><th>Livre</th><th>Adhérent</th><th>Retour prévu</th><th>Statut</th><th>Action</th></tr></thead><tbody>
+    <tr><td class="font-semibold">Le Petit Prince</td><td>Sara Benali</td><td class="mono">19/12/2026</td><td><span class="pill" style="background:#FFDAD6;color:#BA1A1A">En retard · 3 j</span></td><td><button class="btn px-3.5 py-1.5 text-sm text-white" style="background:#012D1D" onclick="validerRetour(this)">Valider le retour</button></td></tr>
+    <tr><td class="font-semibold">Histoire du Maroc</td><td>Karim Tazi</td><td class="mono">20/12/2026</td><td><span class="pill" style="background:#FFDAD6;color:#BA1A1A">En retard · 2 j</span></td><td><button class="btn px-3.5 py-1.5 text-sm text-white" style="background:#012D1D" onclick="validerRetour(this)">Valider le retour</button></td></tr>
+    <tr><td class="font-semibold">Clean Code</td><td>Mehdi El Fassi</td><td class="mono">21/12/2026</td><td><span class="pill" style="background:#FEF3C7;color:#B45309">En retard · 1 j</span></td><td><button class="btn px-3.5 py-1.5 text-sm text-white" style="background:#012D1D" onclick="validerRetour(this)">Valider le retour</button></td></tr>
+    <tr><td class="font-semibold">Les Misérables</td><td>Omar Khalil</td><td class="mono">22/12/2026</td><td><span class="pill" style="background:#CFFBE2;color:#1B4332">Aujourd'hui</span></td><td><button class="btn px-3.5 py-1.5 text-sm text-white" style="background:#012D1D" onclick="validerRetour(this)">Valider le retour</button></td></tr>
+    <tr><td class="font-semibold">Database Design</td><td>Lina Rahmani</td><td class="mono">22/12/2026</td><td><span class="pill" style="background:#CFFBE2;color:#1B4332">Aujourd'hui</span></td><td><button class="btn px-3.5 py-1.5 text-sm text-white" style="background:#012D1D" onclick="validerRetour(this)">Valider le retour</button></td></tr>
+  </tbody></table></div><p class="empty hidden p-8 text-center text-sm text-slate-400">Aucun résultat pour cette recherche.</p></div>
+</section>
+</main></div>
 
-<div id="toast" class="hidden fixed bottom-6 right-6 z-[60] bg-[#16233f] text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium"></div>
+<!-- ============ MODALES ============ -->
+<div id="modal-emprunt" class="modal"><div class="modal-card">
+  <h3 class="text-xl font-bold mb-1">Nouvel emprunt</h3>
+  <p class="text-sm text-slate-500 mb-5">Seuls les exemplaires disponibles sont proposés — double emprunt bloqué.</p>
+  <form onsubmit="return submitEmprunt(event)" class="space-y-4">
+    <div><label class="block text-sm font-semibold mb-1.5">Adhérent</label>
+      <select id="emp-adherent" class="input" onchange="checkQuota()">
+        <option value="Sara Benali" data-quota="2">Sara Benali — quota 2/3</option>
+        <option value="Lina Rahmani" data-quota="1">Lina Rahmani — quota 1/3</option>
+        <option value="Omar Khalil" data-quota="3">Omar Khalil — quota 3/3</option>
+        <option value="Mehdi El Fassi" data-quota="2">Mehdi El Fassi — quota 2/3</option>
+      </select><p id="emp-quota-error" class="hidden text-xs mt-1.5" style="color:#BA1A1A">Quota atteint : maximum 3 emprunts simultanés par adhérent.</p></div>
+    <div><label class="block text-sm font-semibold mb-1.5">Livre disponible</label>
+      <select id="emp-livre" class="input">
+        <option>L'Étranger — Albert Camus (Littérature)</option>
+        <option>Introduction aux algorithmes (Informatique)</option>
+        <option>Le Comte de Monte-Cristo — Alexandre Dumas (Littérature)</option>
+      </select></div>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="block text-sm font-semibold mb-1.5">Date d'emprunt</label><input id="emp-date" type="date" class="input mono" onchange="calcRetour()"></div>
+      <div><label class="block text-sm font-semibold mb-1.5">Retour prévu (+7 jours)</label><input id="emp-retour" type="date" class="input mono" readonly style="background:#F3F4F1"></div>
+    </div>
+    <p class="text-xs rounded-xl p-3" style="background:#F3F4F1;color:#5b6b60">Règles : durée 7 jours · max 3 emprunts simultanés · aucune amende de retard.</p>
+    <div class="flex gap-3 pt-1"><button type="button" class="btn flex-1 py-2.5 border" style="border-color:#C1C8C2" onclick="closeModal('modal-emprunt')">Annuler</button>
+    <button type="submit" class="btn flex-1 py-2.5 text-white" style="background:#A23E18">Enregistrer l'emprunt</button></div>
+  </form></div></div>
 
+<div id="modal-form" class="modal"><div class="modal-card">
+  <h3 id="form-title" class="text-xl font-bold mb-5">Nouveau</h3>
+  <form onsubmit="return submitForm(event)" class="space-y-4">
+    <div><label class="block text-sm font-semibold mb-1.5">Nom / Titre *</label><input id="form-name" class="input" placeholder="Saisir…">
+    <p id="form-error" class="hidden text-xs mt-1.5" style="color:#BA1A1A">Ce champ est requis.</p></div>
+    <div><label class="block text-sm font-semibold mb-1.5">Détail</label><input class="input" placeholder="Optionnel"></div>
+    <div class="flex gap-3 pt-1"><button type="button" class="btn flex-1 py-2.5 border" style="border-color:#C1C8C2" onclick="closeModal('modal-form')">Annuler</button>
+    <button type="submit" class="btn flex-1 py-2.5 text-white" style="background:#012D1D">Enregistrer</button></div>
+  </form></div></div>
+
+<div id="modal-delete" class="modal"><div class="modal-card" style="max-width:24rem">
+  <h3 class="text-lg font-bold mb-2">Confirmer la suppression</h3>
+  <p class="text-sm text-slate-500 mb-6">Cette action est irréversible dans la version réelle.</p>
+  <div class="flex gap-3"><button class="btn flex-1 py-2.5 border" style="border-color:#C1C8C2" onclick="closeModal('modal-delete')">Annuler</button>
+  <button class="btn flex-1 py-2.5 text-white" style="background:#BA1A1A" onclick="confirmDelete()">Supprimer</button></div></div></div>
+
+<div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/preline@2.7.0/dist/preline.min.js"></script>
 <script>
-const titles={dashboard:["Bonjour, Administrateur","Voici ce qui demande votre attention aujourd'hui."],adherents:["Adhérents","Gérer les membres de la bibliothèque."],rayons:["Rayons","Organiser le catalogue par rayon."],livres:["Livres","Catalogue et disponibilité des exemplaires."],emprunts:["Emprunts","Emprunts actifs, 7 jours, maximum 3 par adhérent."],retours:["Retours","Retours attendus et validation au comptoir."]};
-let deleteRow=null;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');
-document.querySelectorAll('.navlink').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));
-document.getElementById('page-title').textContent=titles[id][0];document.getElementById('page-subtitle').textContent=titles[id][1];toggleSidebar(false);window.scrollTo(0,0);}
-function toggleSidebar(open){document.getElementById('sidebar').classList.toggle('-translate-x-full',!open);document.getElementById('backdrop').classList.toggle('hidden',!open);}
-function filterRows(input){const key=input.dataset.filter,q=input.value.toLowerCase();let visible=0;
-document.querySelectorAll('#tbody-'+key+' tr').forEach(tr=>{const ok=tr.textContent.toLowerCase().includes(q);tr.style.display=ok?'':'none';if(ok)visible++;});
-document.getElementById('empty-'+key).classList.toggle('hidden',visible>0);}
-function globalSearch(q){if(q.trim().length<2)return;show('livres');const i=document.querySelector('[data-filter="livres"]');i.value=q;filterRows(i);}
-function toast(msg){const t=document.getElementById('toast');t.textContent='✓ '+msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3200);}
-function closeModal(id){document.getElementById(id).classList.add('hidden');}
-function openForm(label){if(label==='Nouvel emprunt')return openEmprunt();document.getElementById('form-title').textContent=label;document.getElementById('form-name').value='';document.getElementById('err-name').classList.add('hidden');document.getElementById('modal-form').classList.remove('hidden');}
-function submitForm(){const v=document.getElementById('form-name').value.trim();if(!v){document.getElementById('err-name').classList.remove('hidden');return;}closeModal('modal-form');toast('Enregistré : '+v+' (démo)');}
-function askDelete(btn){deleteRow=btn.closest('tr');document.getElementById('delete-label').textContent=deleteRow.cells[0].textContent.trim()+' — cette action est définitive.';document.getElementById('modal-delete').classList.remove('hidden');}
-function doDelete(){if(deleteRow)deleteRow.remove();closeModal('modal-delete');toast('Élément supprimé (démo)');}
-function confirmReturn(btn){btn.closest('tr').remove();toast('Retour validé, livre de nouveau disponible');}
+document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));toggleSidebar(false);window.scrollTo(0,0);}
+function toggleSidebar(open){document.getElementById('sidebar').classList.toggle('open',open);document.getElementById('backdrop').classList.toggle('open',open);}
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+function togglePassword(){const i=document.getElementById('login-password');i.type=i.type==='password'?'text':'password';}
+function login(e){e.preventDefault();const em=document.getElementById('login-email'),pw=document.getElementById('login-password');
+const okEm=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value);
+document.getElementById('login-email-error').classList.toggle('hidden',okEm);
+document.getElementById('login-password-error').classList.toggle('hidden',pw.value.length>0);
+if(!okEm||!pw.value)return false;
+document.getElementById('screen-login').classList.add('hidden');show('dashboard');toast('Bienvenue, Administrateur');return false;}
+function logout(){document.getElementById('screen-login').classList.remove('hidden');}
+function filterRows(input){const q=input.value.toLowerCase();const table=document.querySelector('[data-table="'+input.dataset.filter+'"]');let visible=0;
+table.querySelectorAll('tbody tr').forEach(r=>{const hit=r.textContent.toLowerCase().includes(q);r.style.display=hit?'':'none';if(hit)visible++;});
+const empty=table.closest('.card').querySelector('.empty');if(empty)empty.classList.toggle('hidden',visible>0);}
+function validerRetour(btn){const row=btn.closest('tr');if(row)row.remove();else btn.closest('.flex').remove();toast('Retour validé — exemplaire de nouveau disponible');}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+function openForm(title){document.getElementById('form-title').textContent=title;document.getElementById('form-name').value='';document.getElementById('form-error').classList.add('hidden');openModal('modal-form');}
+function submitForm(e){e.preventDefault();const n=document.getElementById('form-name');
+if(!n.value.trim()){document.getElementById('form-error').classList.remove('hidden');return false;}
+closeModal('modal-form');toast(document.getElementById('form-title').textContent+' enregistré (maquette)');return false;}
+let deleteRow=null;function askDelete(btn){deleteRow=btn.closest('tr');openModal('modal-delete');}
+function confirmDelete(){if(deleteRow)deleteRow.remove();closeModal('modal-delete');toast('Élément supprimé (maquette)');}
 function fmt(d){return d.toISOString().slice(0,10);}
-function openEmprunt(){const now=new Date(),ret=new Date(now);ret.setDate(ret.getDate()+7);
-document.getElementById('emp-debut').value=fmt(now);document.getElementById('emp-retour').value=fmt(ret);
-document.getElementById('modal-emprunt').classList.remove('hidden');}
-document.getElementById('emp-debut').addEventListener('change',e=>{const d=new Date(e.target.value);if(!isNaN(d)){d.setDate(d.getDate()+7);document.getElementById('emp-retour').value=fmt(d);}});
-function submitEmprunt(){const a=document.getElementById('emp-adherent'),l=document.getElementById('emp-livre');let ok=true;
-document.getElementById('err-adherent').classList.toggle('hidden',!!a.value&&!a.value.includes('quota'));if(!a.value||a.value.includes('quota'))ok=false;
-document.getElementById('err-livre').classList.toggle('hidden',!!l.value);if(!l.value)ok=false;
-if(!ok)return;closeModal('modal-emprunt');toast('Emprunt enregistré, retour dans 7 jours');show('emprunts');}
-document.querySelectorAll('[id^="modal-"]').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.add('hidden');}));
+function calcRetour(){const start=document.getElementById('emp-date').value;if(!start)return;const d=new Date(start);d.setDate(d.getDate()+7);document.getElementById('emp-retour').value=fmt(d);}
+function checkQuota(){const sel=document.getElementById('emp-adherent');const q=+sel.selectedOptions[0].dataset.quota;
+document.getElementById('emp-quota-error').classList.toggle('hidden',q<3);return q<3;}
+function openEmprunt(){document.getElementById('emp-date').value=fmt(new Date());calcRetour();checkQuota();openModal('modal-emprunt');}
+function submitEmprunt(e){e.preventDefault();if(!checkQuota())return false;
+closeModal('modal-emprunt');toast('Emprunt enregistré — retour prévu dans 7 jours');show('emprunts');return false;}
 </script>
 </body></html>
