@@ -8,9 +8,15 @@ donc la référence au prototype session 1 sur `main` a été directe.
 
 ## 2. Difficultés rencontrées
 
-Le dépôt mélangeait plusieurs sessions et projets (library-admin,
-rayon-classification) sur `main`, et la branche `sprint0` ne contenait
-qu'un README vide : il a fallu identifier le vrai périmètre du projet.
+- Le module rayons a été reconstruit trois fois (sessions 2, 3 et 4)
+  au lieu d'avancer sur l'application complète.
+- Le projet Annuaire de Podcasts s'est mélangé au rapport bibliothèque
+  dans la session 4 : deux projets dans le même dossier.
+- Les documents pointaient vers `src/` alors que le code de référence
+  est la session 1 sur `main` : documentation et code ne correspondaient
+  plus.
+- Pas encore de preuve d'exécution sous XAMPP, ni de tests sur
+  l'application complète (seul le module rayons a des tests).
 
 ## 3. Apprentissages
 

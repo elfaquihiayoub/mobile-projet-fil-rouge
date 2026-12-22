@@ -31,10 +31,14 @@ paiements, notifications automatiques, application mobile.
 2. Retards visibles immédiatement sur le dashboard.
 3. Ajout d'un livre ou d'un adhérent en moins d'une minute.
 
-## 6. Indicateurs envisagés (à valider, non mesurés)
+## 6. Indicateurs (validés le 22/12/2026, non encore mesurés)
 
-Nombre d'emprunts en retard, délai moyen de retour, livres par rayon,
-adhérents actifs. Aucun de ces chiffres n'est encore mesuré en usage réel.
+1. **Retards par mois** : doit diminuer grâce à la visibilité du dashboard.
+2. **Emprunts actifs et livres disponibles** : visibles en permanence
+   sur le dashboard.
+3. **Zéro double emprunt** : la règle n'est jamais enfreinte.
+
+Aucun de ces chiffres n'est encore mesuré en usage réel.
 
 ## 7. Chaîne de confiance du produit
 
