@@ -4,47 +4,50 @@ theme: default
 size: 16:9
 paginate: true
 style: |
-  section { font-family: "Aptos", "Segoe UI", sans-serif; background: #f8fafc; color: #172033; padding: 48px 64px; }
-  h1, h2 { color: #243b6b; }
-  h1 { font-size: 2.4em; }
-  h2 { font-size: 1.8em; margin-bottom: 0.7em; }
-  ul { font-size: 1.1em; line-height: 1.55; }
+  section { font-family: "Aptos", "Segoe UI", "Helvetica Neue", sans-serif; background: linear-gradient(150deg, #ffffff 0%, #f6f8fc 100%); color: #1e293b; padding: 54px 72px; line-height: 1.6; }
+  section::after { color: #94a3b8; font-size: 0.72em; font-weight: 600; }
+  h1, h2, h3 { color: #16233f; letter-spacing: -0.5px; }
+  h2 { font-size: 1.9em; font-weight: 800; margin-bottom: 0.75em; padding-bottom: 0.32em; border-bottom: 4px solid #6366f1; display: inline-block; }
+  ul, ol { font-size: 1.12em; line-height: 1.65; }
+  li { margin-bottom: 0.35em; }
+  strong { color: #16233f; }
   section.image-only { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; }
-  section.image-only img { max-width: 96%; max-height: 66vh; width: auto; height: auto; object-fit: contain; }
-  section.split-left { display: grid; grid-template-columns: 1.25fr 0.75fr; grid-template-rows: auto 1fr; column-gap: 28px; align-items: center; }
-  section.split-left h2 { grid-column: 1 / -1; align-self: start; margin-bottom: 0.35em; }
-  section.split-left img { max-width: 100%; max-height: 76vh; width: auto; height: auto; object-fit: contain; justify-self: center; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 18px rgba(23, 32, 51, 0.12); }
-  section.split-left ul { font-size: 0.8em; line-height: 1.5; margin: 0; padding-left: 1.1em; }
-  section table { width: 100%; border-collapse: collapse; font-size: 0.9em; margin-top: 0.3em; }
-  section th, section td { border: 1px solid #d7deea; padding: 8px 12px; text-align: left; vertical-align: top; }
-  section th { background: #eef2f8; color: #243b6b; }
-  section.compact ul { font-size: 1em; line-height: 1.55; }
-  section.statement blockquote { margin: 0.2em 0 0.7em; padding: 20px 26px; background: #eef2f8; border-left: 6px solid #4f46e5; border-radius: 8px; font-size: 1.15em; line-height: 1.5; font-weight: 600; }
+  section.image-only img { max-width: 96%; max-height: 66vh; object-fit: contain; }
+  section.split-left { display: grid; grid-template-columns: 1.25fr 0.75fr; grid-template-rows: auto 1fr; column-gap: 32px; align-items: center; }
+  section.split-left h2 { grid-column: 1 / -1; }
+  section.split-left img { max-width: 100%; max-height: 74vh; object-fit: contain; justify-self: center; background: #fff; border-radius: 16px; box-shadow: 0 12px 32px rgba(22,35,63,0.12); }
+  section.split-left ul { font-size: 0.92em; margin: 0; padding-left: 1.1em; }
+  section table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.92em; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(22,35,63,0.07); }
+  section th, section td { border-bottom: 1px solid #e8edf5; padding: 13px 16px; text-align: left; vertical-align: top; }
+  section th { background: #16233f; color: #fff; font-weight: 700; }
+  section.compact ul { font-size: 1.02em; }
+  section.statement blockquote { margin: 0.2em 0 0.8em; padding: 26px 32px; background: linear-gradient(135deg, #eef2ff, #f0fdfa); border-left: 6px solid #6366f1; border-radius: 16px; font-size: 1.22em; line-height: 1.55; font-weight: 600; color: #16233f; }
   section.wide-image { display: flex; flex-direction: column; }
-  section.wide-image img { width: 100%; max-height: 50vh; object-fit: contain; }
-  section.wide-image ul { font-size: 1em; line-height: 1.5; }
-  section.gallery table { border: none; }
+  section.wide-image img { width: 100%; max-height: 52vh; object-fit: contain; border-radius: 16px; box-shadow: 0 12px 32px rgba(22,35,63,0.10); background: #fff; }
+  section.wide-image ul { font-size: 1.02em; }
+  section.gallery table { border: none; box-shadow: none; background: transparent; }
   section.gallery td { border: none; text-align: center; vertical-align: middle; padding: 4px 10px; }
-  section.gallery img { max-width: 100%; max-height: 52vh; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 16px rgba(23, 32, 51, 0.14); }
+  section.gallery img { max-width: 100%; max-height: 52vh; object-fit: contain; border-radius: 14px; box-shadow: 0 10px 28px rgba(22,35,63,0.14); }
   section.gallery.three img { max-height: 44vh; }
-  section.gallery td.caption { color: #475569; font-size: 0.95em; }
-  section.title-slide { display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: 34px 70px 40px; background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 100%); }
+  section.gallery td.caption { color: #64748b; font-size: 0.95em; }
+  section.title-slide { display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: 36px 72px 42px; background: linear-gradient(155deg, #0f1c38 0%, #1e2a5a 55%, #3730a3 100%); color: #e2e8f0; }
   section.title-slide .logos { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-  section.title-slide .logos img { height: 104px; width: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 6px 18px rgba(36, 59, 107, 0.12); }
-  section.title-slide .kicker { margin: 0 0 10px; color: #4f46e5; font-size: 0.95em; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
-  section.title-slide h1 { margin: 0; font-size: 3.6em; line-height: 1.05; letter-spacing: -1px; }
-  section.title-slide .subtitle { margin: 14px 0 0; font-size: 1.5em; color: #475569; font-weight: 500; }
-  section.title-slide .rule { width: 96px; height: 5px; border-radius: 999px; background: #4f46e5; margin: 22px auto 0; }
-  section.title-slide .meta { display: flex; gap: 64px; align-items: flex-start; justify-content: center; padding: 18px 40px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 8px 24px rgba(36, 59, 107, 0.08); }
+  section.title-slide .logos img { height: 96px; width: auto; object-fit: contain; background: #fff; padding: 8px 14px; border-radius: 14px; box-shadow: 0 10px 26px rgba(0,0,0,0.25); }
+  section.title-slide .kicker { margin: 0 0 12px; color: #a5b4fc; font-size: 0.95em; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+  section.title-slide h1 { margin: 0; font-size: 3.7em; line-height: 1.05; letter-spacing: -1.5px; color: #ffffff; }
+  section.title-slide .subtitle { margin: 16px 0 0; font-size: 1.5em; color: #cbd5e1; font-weight: 500; }
+  section.title-slide .rule { width: 104px; height: 5px; border-radius: 999px; background: linear-gradient(90deg, #818cf8, #2dd4bf); margin: 24px auto 0; }
+  section.title-slide .meta { display: flex; gap: 72px; justify-content: center; padding: 20px 44px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; backdrop-filter: blur(6px); }
   section.title-slide .meta p { margin: 0; font-size: 1.05em; line-height: 1.5; }
-  section.title-slide .meta .meta-label { display: block; font-size: 0.72em; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #64748b; margin-bottom: 2px; }
-  section.title-slide .meta strong { color: #172033; font-size: 1.15em; }
-  section.sprints .lead { margin: 0 0 18px; font-size: 1.05em; color: #475569; }
-  section.sprints .sprint-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
-  section.sprints .sprint-card { background: #ffffff; border: 1px solid #e2e8f0; border-top: 5px solid #4f46e5; border-radius: 12px; padding: 20px 22px; box-shadow: 0 6px 18px rgba(36, 59, 107, 0.07); }
-  section.sprints .sprint-num { display: inline-block; margin-bottom: 6px; font-size: 0.78em; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #4f46e5; }
-  section.sprints h3 { margin: 0 0 10px; font-size: 1.2em; color: #243b6b; }
-  section.sprints ul { margin: 0; padding-left: 1.1em; font-size: 0.95em; line-height: 1.55; color: #334155; }
+  section.title-slide .meta .meta-label { display: block; font-size: 0.72em; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #a5b4fc; margin-bottom: 3px; }
+  section.title-slide .meta strong { color: #ffffff; font-size: 1.18em; }
+  section.sprints .lead { margin: 0 0 20px; font-size: 1.08em; color: #475569; }
+  section.sprints .sprint-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  section.sprints .sprint-card { background: #fff; border: 1px solid #e8edf5; border-top: 6px solid #6366f1; border-radius: 18px; padding: 24px; box-shadow: 0 12px 30px rgba(22,35,63,0.08); }
+  section.sprints .sprint-card:nth-child(2) { border-top-color: #0d9488; }
+  section.sprints .sprint-num { display: inline-block; margin-bottom: 8px; font-size: 0.78em; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: #6366f1; }
+  section.sprints h3 { margin: 0 0 12px; font-size: 1.25em; }
+  section.sprints ul { margin: 0; padding-left: 1.1em; font-size: 0.96em; line-height: 1.6; color: #334155; }
 ---
 
 <!-- _class: title-slide -->
@@ -105,11 +108,36 @@ Aujourd'hui, le suivi d'une bibliothèque reste souvent **manuel et dispersé** 
 
 ---
 
-## Méthodologie
+<!-- _class: wide-image -->
 
-- **Scrum** · Product Owner : ES-SARRAJ Fouad (formateur). Backlog construit avec Epics, INVEST, MoSCoW et estimation Fibonacci.
-- **2TUP** · Branche fonctionnelle (besoins, empathie, cas d'utilisation) et branche technique (architecture, données, classes).
-- **Design Thinking** · Empathie au comptoir, définition du problème, idéation, maquette, test du parcours emprunt/retour.
+## Méthodologie · Scrum
+
+![Méthode Scrum](images/scrum.png)
+
+- Travailler par **sprints courts** : planifier, réaliser, présenter, améliorer.
+- **Product Owner** : ES-SARRAJ Fouad. Backlog avec Epics, INVEST, MoSCoW, Fibonacci.
+
+---
+
+<!-- _class: wide-image -->
+
+## Méthodologie · 2TUP
+
+![Processus 2TUP](images/2tup.png)
+
+- **Branche fonctionnelle** : besoins, empathie, cas d'utilisation.
+- **Branche technique** : architecture, données, classes. Les deux se rejoignent en conception.
+
+---
+
+<!-- _class: wide-image -->
+
+## Méthodologie · Design Thinking
+
+![Design Thinking](images/design-thinking.png)
+
+- **Empathie → Définir → Idéation → Prototype → Tester**, en itérant.
+- Ici : comprendre l'administrateur au comptoir avant de construire le dashboard.
 
 ---
 
